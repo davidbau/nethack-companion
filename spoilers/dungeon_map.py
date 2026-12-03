@@ -889,7 +889,10 @@ def replace_inplace(target_md: Path) -> None:
     print(f'Updated {target_md}', file=sys.stderr)
 
 
-CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+# macOS Chrome, else a google-chrome/chromium on PATH (Linux builds).
+_MAC_CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+CHROME = (_MAC_CHROME if Path(_MAC_CHROME).exists()
+          else shutil.which("google-chrome") or shutil.which("chromium") or _MAC_CHROME)
 
 
 def svg_to_pdf_chrome(svg_path: Path, pdf_path: Path) -> None:
