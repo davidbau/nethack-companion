@@ -9395,3 +9395,112 @@ Across 37 batches the v3 audit found and corrected 17 issues:
 12. Combining Conducts (cross-section from #178): Pauper does NOT suppress the starting pet — only OPTIONS=pettype:none does.
 
 Most of these were "v2 claimed fixed but prose drifted" or cross-section consistency cleanups. The Major-demons drain-Str finding and Pauper-pet-suppression finding are the most beginner-affecting.
+
+## 2026-12-03 — yba-informed review (whole book, seven sections)
+
+Audit by Claude Opus 5.5 (agent:gameserver). The book was reviewed in seven
+spans against the NetHack 5.0 C source and against what the yba bot (a
+program that plays 5.0 toward ascension) learned from its deaths
+(`yendorbound/CAMPAIGN_LEDGER.md`, `LESSONS.md`, `HUMAN_STRATEGY_GAPS.md`).
+Every change was checked against the C before it was applied, and each one
+carries a `2026-12-03 yba-informed review` entry in the inline `<!-- audit -->`
+block beside it, with file:line citations. About 160 edits; the summary of
+major corrections is in `AUDIT-CHANGELOG.md`.
+
+### Corrected (Wrong or bad advice)
+
+- **Prayer timing** (Golden Rules, Emergency Checklist, Divine Relations): "do
+  not pray in the first 300 turns" was costing beginners a working emergency
+  prayer. Timeout starts at 300 (`u_init.c:1005`), drops 1/turn
+  (`allmain.c:277-278`); major trouble needs <= 200 (`pray.c:2151-2154`), so
+  emergencies work from about turn 100.
+- **Minor troubles** are fixed only on action >= 3; off an altar at Luck 0
+  action is 1-2, so a prayer for a minor trouble alone fixes nothing and still
+  spends the prayer (`pray.c:1126-1157`). Alignment 0 helps only about half
+  the time (`pray.c:1129-1130`); five roles start at 0.
+- **Failed prayers wipe bought protection**: `angrygods` sets `u.ublessed = 0`
+  (`pray.c:706-710`), reached by both too-soon (`gods_upset`) and too-naughty
+  prayers. Added to Prayer, Luck and Donating to Priests.
+- **Low-HP threshold** is 1/5 at XL 1-5, 1/6 at 6-13, 1/7 at 14-21
+  (`pray.c:133-155`), not the 3.6 flat 1/7; Gehennom prayer cannot help and
+  usually angers (`pray.c:2307-2313`).
+- **Cross-aligned altars**: praying never helps; opposite alignment smites
+  (`pray.c:2142-2143, 1085-1087`). Converting a temple altar angers its priest
+  (`pray.c:1676-1686`).
+- **Priest donations**: protection only for offers in [2, 3) times the first
+  prompted figure; 3x or more gives nothing (`priest.c:637-712`).
+- **Elbereth**: dust letters garble 1 in 25 when written, so about 28% of
+  Elbereths come out misspelled while "You write in the dust" prints anyway
+  (`engrave.c:1245-1248`); it scares only adjacent monsters, so ranged
+  attackers keep firing (`monmove.c:559-566`); exemptions listed in the
+  checklist (`monmove.c:259-302`). You can't engrave on a fountain
+  (`engrave.c:521-522`), so "engrave Elbereth before quaffing" was impossible.
+- **Scroll of earth** drops a boulder on the reader unless blessed, d20 capped
+  at 2 by a hard helmet (`read.c:1945-1971, 2316-2325`); the old "remove your
+  armor before read-testing" advice removed the helmet that saves you. yba lost
+  an XL1 hero to an opening-floor earth read.
+- **Sokoban**: no diagonal pushes or squeezes (`hack.c:441-442, 973-974`); the
+  top floor has a filled zoo and two giant mimics as boulders
+  (`soko1-1.lua`, `soko1-2.lua`); guilt Luck -1 fails prayers.
+- **Gnomish Mines**: gnomes are always hostile to humans, dwarves follow
+  alignment (`role.c`, `makemon.c:2283-2291`); the danger is Mines:1, where
+  21 of 54 yba heroes who entered died (`HUMAN_STRATEGY_GAPS.md:107`).
+- **Werecreatures**: only the animal form infects (1 in 4, MC negates;
+  `uhitm.c:4295-4301`); removed "summon a pet army first" (a werewolf change
+  destroys body armor; `polyself.c:1209-1244`).
+- **Followers by stairs**: only M2_STALK, adjacent, not fleeing (`dog.c:820`,
+  `mondata.c:1211-1226`); retreat-heal-return endorsed from yba experience.
+- **Bones**: artifacts survive unless already existing or quest artifacts
+  (`bones.c:72-82`); every carried item, artifacts included, is 80% cursed
+  (`bones.c:292-293`); undead remnants carry and wear the hero's gear.
+- **Black dragon breath** takes the shield, then suit and cloak, then you; MR
+  irrelevant (`zap.c:4511-4536`).
+- **Touch of death**: the lich spell is blocked by MR and kills only when
+  25-49 >= max HP (`mcastu.c:318-407`); Death's touch roll corrected
+  (`uhitm.c:3874-3898`).
+- **Artifacts**: Cleaver is the Barbarian's first gift, not the quest
+  artifact; role artifacts take the role's starting alignment
+  (`artifact.c:92-95, 211-217`); wishable-table alignments fixed.
+- **Potions**: non-cursed healing cures blindness and deafness
+  (`potion.c:1119-1125`); see invisible is permanent only when blessed; dip
+  explosion always for cursed, acid and lit oil (`potion.c:2416-2421`).
+- **Shops**: used-up unpaid items stay on the bill at full price (`shk.c:1245`);
+  sale price has no Charisma term (`shk.c set_cost`); "Really attack?" is
+  skipped when confused/stunned/hallucinating/unable to see (`uhitm.c:308-320`);
+  food costs 2x/3x when Hungry/Weak (`shk.c:4415-4416`).
+- **Gehennom**: dropped potions boil about half the time (`do.c:318-346`);
+  teleport blocked wherever a demon lord or prince is present
+  (`teleport.c:21-35`).
+- Smaller fixes: throne kick needs Luck > 0 (`dokick.c:1022-1039`); stairs
+  always tumble when Burdened (`do.c:1797-1814`); two-weapon roster
+  (`u_init.c` skill tables, `mondata.h:129-132`); create-monster engrave
+  result; green slime first message (`timeout.c:380-386`); sleeping gas up to
+  25 turns; mausoleum has no door 80% of the time (`themerms.lua:438-455`);
+  pets: every role has one, "sad feeling" means this level (`mon.c:3101-3114`).
+
+### Corrected earlier audit notes
+
+- 2026-05-19 "Rangers CAN two-weapon": wrong; rangers lack two weapon attacks.
+- 2026-06-02 "artifacts revert to base items" in bones: wrong (`bones.c:72-82`).
+- 2026-05-19 "weapon enchant: no destruction risk at any +": wrong at +6 and up
+  (`wield.c:1004-1011`); annotated in place.
+- "first-gift bias is alignment + skill, not role-name lookup": the role
+  artifact is the only first-gift candidate while it exists
+  (`artifact.c:211-217`); annotated in place.
+
+### Verified correct this pass (no change)
+
+Trouble priority list (`pray.c:205-229`); post-prayer timeout rnz(350) and
+crowning thresholds (`pray.c:1164,1342,1356-1361`); sacrifice order, 50-turn
+freshness and gift odds (`pray.c:1784-1847, 2031-2092`); turn-undead destroy
+levels (`pray.c:2366-2408`); hunger thresholds and starvation
+(`eat.c:3374-3460`); corpse taint timing (`eat.c:1890-1947`); price groups for
+scrolls, potions, rings and wands (`objects.h`); identify scroll counts
+(`read.c:2066-2092`); wand charges (`mkobj.c:1115-1124`); recharge explosion
+odds (`read.c:730-830`); Castle contents (`castle.lua:142-193`); Mysterious
+Force odds (`do.c:1546-1581`); Vlad's throne wish (`sit.c:241-256`); Excalibur
+1/6 vs 1/30 (`fountain.c:403-404`); zoo wake 1/7 within 10, Stealth blocks
+(`monmove.c:341-352`); floating-eye paralysis d(3,70) (`uhitm.c:6035-6060`);
+bones 1/3 load and depth >= 4 (`bones.c:380-383, 646`); shop credit 9/10 and
+damage charges (`shk.c:4134`, `hack.h:76-80`); artifact sell price 4x
+(`shk.c:3062-3063`).

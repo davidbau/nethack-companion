@@ -80,13 +80,27 @@ again.</p>
 escape. Inventory search comes after the obvious exit.</li>
 <li>If you cannot walk away, engrave <code>Elbereth</code> in dust
 before the monster reaches you. Use a permanent engraving when you have
-time.</li>
+time. It does nothing against <code>@</code> humans and elves,
+minotaurs, or shopkeepers, nothing at all in Gehennom, and it vanishes
+if you attack from the square.</li>
 <li>Prayer can cure a life-threatening problem when your alignment and
-Luck are sound and enough time has passed. In Gehennom, expect
-less.</li>
-<li>For stoning, eat a lizard corpse. For sliming, use fire. For
-illness, use blessed healing or non-cursed extra healing. For
-strangulation, remove the amulet or pray.</li>
+Luck are sound and enough time has passed. Low HP counts once you are at
+5 or fewer, or at a fifth of your maximum or less (a sixth from XL 6, a
+seventh from XL 14). In Gehennom your god cannot help you at all, and
+asking may anger them.</li>
+<li>For stoning, eat a lizard or an acidic corpse (an acid blob will
+do), or pray. For sliming, use fire. For illness, use blessed healing or
+non-cursed extra healing. For strangulation, remove the amulet or
+pray.</li>
+</ol>
+<!-- audit
+2026-12-03 yba-informed review vs NetHack-5.0 source:
+- Elbereth exemptions: S_HUMAN (humans and elves) and uniques, shopkeepers, guards, blind and peaceful monsters, minotaurs; never in Gehennom or the endgame (monmove.c:259-261, 295-302). Attacking from it erases it (mon.c:4284-4301).
+- Low-HP trouble: curhp <= 5 or curhp*divisor <= maxhp with divisor 5 (XL1-5), 6 (6-13), 7 (14-21), 8, 9 (pray.c:133-155); the old flat 1/7 is 3.6.
+- Gehennom: "Since you are in Gehennom, <god> can't help you" and possible anger (pray.c:2307-2313); the checklist said "expect less".
+- Stoning: acidic corpses cure (eat.c:866); stoning is a major trouble (pray.c:206-207).
+-->
+<ol start="6" type="1">
 <li>If nothing in the pack saves you, write down the death. NetHack is
 very good at making the same mistake memorable.</li>
 </ol>
@@ -262,10 +276,11 @@ shoulders of giants</li>
 <p>Choose a <strong>role</strong>, <strong>race</strong>, and
 <strong>alignment</strong> before you enter the Mazes; together they
 determine your equipment, abilities, gods, and safe artifacts. For a
-first expedition, choose a <strong>Lawful human or dwarf
-Valkyrie</strong>: she starts strong, resists cold, and has a clear
-route to a good weapon. If another role sounds more fun, take it—the
-first few deaths teach more than the character menu does.</p>
+first expedition, choose a <strong>dwarven Valkyrie</strong> (a human
+one is a close second): she starts strong, resists cold, sees in the
+dark, and finds the Gnomish Mines full of neighbors instead of foes. If
+another role sounds more fun, take it: the first few deaths teach more
+than the character menu does.</p>
 <section id="the-roles" class="level4">
 <h4>The Roles</h4>
 <table>
@@ -723,9 +738,11 @@ damaged record can be repaired through ordinary hostile kills and <a
 href="#sacrifice">sacrifice</a>.</p>
 <p>Alignment also determines your god, your Quest, and which artifacts
 you can handle safely. Lawful characters can draw Excalibur from a
-fountain at XL 5 or later. Rogues are always Chaotic; dwarves are always
-Lawful. For the full altar rules, see <a
-href="#altars-and-alignment">Altars and Alignment</a>.</p>
+fountain at XL 5 or later: Knights on a one-in-six chance per dip, other
+Lawfuls only one in thirty, and every dip risks snakes, nymphs, or a
+water demon. Rogues are always Chaotic; dwarves are always Lawful. For
+the full altar rules, see <a href="#altars-and-alignment">Altars and
+Alignment</a>.</p>
 <hr />
 <!-- audit
 2026-05-18:
@@ -761,10 +778,14 @@ Tripe rations are for your pet, not for you.</p>
 primary identification tools are altars (drop items to see if they flash
 blessed/cursed), your pet (it is reluctant to step on cursed items), and
 experimentation. A scroll of identify is valuable, but you might not
-find one for a while. A touchstone (a gray stone that identifies gems)
-is helpful. At shops you will learn to recognize some items by their
-prices: the cheapest scroll is an identify scroll, and the cheapest
-potion is a healing potion. The full identification playbook is in <a
+find one for a while. A touchstone identifies gems (an Archeologist or
+gnome can use an uncursed one; anyone else needs it blessed). But never
+pick up an unknown gray stone: one of them is the loadstone, which
+weighs as much as a suit of plate mail and refuses to leave your pack.
+Kick it first; if it goes “Thump!” and doesn’t budge, walk away. At
+shops you will learn to recognize some items by their prices: the
+cheapest scroll is an identify scroll, and the cheapest potion is a
+healing potion. The full identification playbook is in <a
 href="#a-practical-identification-strategy">A Practical Identification
 Strategy</a>.
 <!-- price-ID verification (objects.h): scroll of identify base
@@ -778,8 +799,16 @@ juice / see invisible / sickness (50). --></p>
 or pet to test what you find, put on ordinary body armor, helmets,
 shields, and cloaks. A curse on one of those is usually less dangerous
 than walking around unarmored. Test boots and gloves first: cursed
-levitation, fumbling, or trapped hands can leave you unable to
-escape.</p>
+levitation, fumbling, or trapped hands can leave you unable to escape.
+Helmets hide two nasty exceptions: the helm of opposite alignment and
+the dunce cap both glue themselves to your head, and the first changes
+which god you serve. Plain helmets are fine; leave a fancy $50 helmet or
+a conical hat until you know what it is. <!-- audit
+2026-12-03 yba-informed review vs NetHack-5.0 source:
+- Loadstone: wt 500, always generated cursed (mkobj.c:978-979), can't be dropped cursed (do.c:685), kick gives "Thump!" (dokick.c:575,688). Touchstone needs blessed except for Archeologists and gnomes (apply.c:2749-2750).
+- Helm of opposite alignment and dunce cap curse themselves on wearing (do_wear.c:462-482); half of the $50 helmets are opposite alignment (objects.h:476-487).
+- Excalibur odds 1/6 Knight, 1/30 other Lawfuls (fountain.c:403-404).
+--></p>
 <p><strong>Your weapon.</strong> Most roles should keep the weapon they
 started with: it matches your best skill, which you can <a
 href="#enhancing-skills"><code>#enhance</code></a> through practice, and
@@ -867,9 +896,10 @@ poisonous and confers nothing.) The exceptions: you can always safely
 eat food rations, lembas wafers, cram rations, and fruits. Lichen
 corpses are safe and never rot. Lizard corpses are safe, never rot, and
 cure petrification. Keep one in <em>open</em> inventory, not buried in a
-bag: if a cockatrice touches you, you have two turns to chew. Newt
-corpses are safe, and they sometimes restore 1–3 Pw, which is the first
-sustainable mana source a spellcaster will see.</p>
+bag: if a cockatrice touches you, you have only a few turns (<em>“You
+are slowing down”</em> starts the countdown) to chew. Newt corpses are
+safe, and they sometimes restore 1–3 Pw, which is the first sustainable
+mana source a spellcaster will see.</p>
 <p><strong>Rule 3: Your pet is your friend.</strong> Your starting pet
 fights alongside you and picks up items (a pet is reluctant to step onto
 a cursed item, which makes that a useful test), and can even be trained
@@ -879,15 +909,22 @@ near it.</p>
 points critically low, Weak with no food, turning to stone) you can pray
 to your god (<code>#pray</code>) for help. In the early game, with
 decent alignment and non-negative Luck, prayer will almost certainly
-save you. Do not pray in the first 300 turns. After a prayer, count on
-waiting about a thousand turns to be safe; the actual recovery averages
-around 500 but can run much longer. Praying at the wrong time (when your
-god is angry, when you’re in <a href="#gehennom">Gehennom</a>, or when
-you’ve prayed too recently) can make things much worse. Don’t waste it
-on minor problems (see <a href="#divine-relations">Divine Relations</a>
-for the full mechanics). If you have lost alignment, kill ordinary
-hostile monsters; kobolds and orcs are useful targets even for a Neutral
-character.</p>
+save you. Your god won’t hear you in roughly the first hundred turns of
+a game; after that, a true emergency (low HP, Weak, turning to stone)
+will be answered, so don’t sit on a working prayer while you die.
+Ordinary requests have to wait longer. After a prayer, count on waiting
+about a thousand turns to be safe; the actual recovery averages around
+500 but can run much longer. Praying at the wrong time (when your god is
+angry, when you’re in <a href="#gehennom">Gehennom</a>, or when you’ve
+prayed too recently) can make things much worse. Don’t waste it on minor
+problems (see <a href="#divine-relations">Divine Relations</a> for the
+full mechanics). If you have lost alignment, kill ordinary hostile
+monsters; kobolds and orcs are useful targets even for a Neutral
+character. <!-- audit
+2026-12-03 yba-informed review vs NetHack-5.0 source:
+- Prayer timeout starts at 300 (u_init.c:1005) and drops 1 per turn (allmain.c:277-278); major trouble needs ublesscnt <= 200, minor <= 100, none 0 (pray.c:2151-2154). So emergencies work from about turn 100; "do not pray in the first 300 turns" was costing beginners a working prayer.
+- Stoning delay 5 turns (eat.c:644, timeout.c:128-144), not "two turns".
+--></p>
 <p><strong>Rule 5: Explore thoroughly but move purposefully.</strong>
 Every turn costs nutrition, so standing around for hundreds of turns
 starves you, but rushing past rooms misses items you need. Explore each
@@ -933,30 +970,40 @@ counts as a prayer emergency. At Fainting, eat or pray at once.</p>
 map. Small, blue, and seemingly harmless. If you hit one in melee,
 you’ll be paralyzed, and every monster in the vicinity will take free
 shots at your frozen body. Use ranged attacks, or just walk around them.
-They are very slow.</p>
-<p><strong>Rotted corpses.</strong> If you eat a corpse that’s been on
-the ground too long, you’ll get food poisoning, which is lethal without
-treatment. Eat corpses fresh, within about 30 turns of the kill for a
-guaranteed-safe meal. Past that, the rot roll turns random; past ~175
-turns an uncursed corpse is certainly tainted. If you do get food
-poisoning, use blessed healing, non-cursed extra or full healing, a
-unicorn horn, or a eucalyptus leaf. Pray only if the requirements in <a
-href="#prayer">Divine Relations</a> are satisfied.</p>
-<p><strong>Falling down stairs while overburdened.</strong> If you’re
-carrying too much, taking the stairs can make you tumble for 1–3 HP. A
-cockatrice corpse in your pack is harmless; a wielded one can stone you
-in the fall.</p>
+They are very slow. Kill one with missiles and eat the corpse: it grants
+telepathy, the best early intrinsic in the game. A blindfolded hero can
+safely melee one. <strong>Rotted corpses.</strong> If you eat a corpse
+that’s been on the ground too long, you’ll get food poisoning, which is
+lethal without treatment. Eat corpses fresh, within about 30 turns of
+the kill for a guaranteed-safe meal. Past that, the rot roll turns
+random; past ~175 turns an uncursed corpse is certainly tainted. If you
+do get food poisoning, use blessed healing, non-cursed extra or full
+healing, a unicorn horn, or a eucalyptus leaf. Pray only if the
+requirements in <a href="#prayer">Divine Relations</a> are
+satisfied.</p>
+<p><strong>Falling down stairs while Burdened.</strong> Go down the
+stairs with any encumbrance at all and you tumble every time, for 1–3
+HP. A cockatrice corpse in your pack is harmless; a wielded one, without
+gloves, stones you in the fall.</p>
 <p><strong>Caught in the open by a pack.</strong> Jackals bite for only
 1d2 each, but small packs of two to four spawn on the upper levels and
 surround you in open rooms. Killer bees, soldier ants, and gnomes arrive
 the same way. Retreat to a doorway or corridor at the first sign of more
-than two attackers. If they have not reached you yet, hold your ground
-and let them spend the approach turns; stepping toward a pack gives
-those turns away.</p>
+than two attackers. Once you’re there, wait and let them come to you;
+stepping out to meet a pack gives away the turns they spend
+approaching.</p>
 <p><strong>Pushing too quickly into <a href="#the-gnomish-mines">the
-Mines</a>.</strong> The deeper Mines below Minetown are crowded with
-armored dwarves and gnome lords. If you’re not ready for armored melee
-packs, head back to the main branch and return later.</p>
+Mines</a>.</strong> Unless you are a dwarf or gnome, the trouble starts
+on the very first Mines level: gnome mobs, hill orcs, and dwarves whose
+mattocks can take half a young hero’s hit points in one swing. If you’re
+below XL 5 or your AC is worse than about 4, explore the main dungeon a
+few more levels first. A dwarf or gnome finds the same levels full of
+polite neighbors. <!-- audit
+2026-12-03 yba-informed review vs NetHack-5.0 source:
+- Stairs: any encumbrance, Punished or Fumbling always falls, rnd(3) HP (do.c:1797-1814).
+- Floating eye: 2/3 paralysis per hit, safe when blind or with free action/reflection (uhitm.c:6035-6060); corpse gives telepathy (eat.c:949-950).
+- Mines: in yba's 104-game census 21 of 54 heroes who entered the Mines died on Mines:1, at XL 3-4 and AC 3-8, mostly to gnome packs (yendorbound/HUMAN_STRATEGY_GAPS.md:107). Gnomes are race-hostile to humans (role.c, makemon.c:2285); 1 dwarf in 8 carries a d12 mattock (makemon.c:385-389).
+--></p>
 </section>
 <section id="supply-containers" class="level4">
 <h4>Supply Containers</h4>
@@ -973,9 +1020,14 @@ The Mines branch level gets a different gift: a guaranteed food ration,
 cram ration, or lembas wafer.</p>
 <p>These look like ordinary containers, no special marking. Above the
 Oracle, check every chest and large box. A locked one yields to a credit
-card, a key, or a wand of opening, or <code>#force</code> it. Pry with a
-dagger if you can: blades very rarely snap, while a blunt weapon may
-smash the box and any healing potion inside.</p>
+card, a key, or a wand of opening, or <code>#force</code> it. Try a key,
+lock pick, or credit card first; they never risk the contents. Prying
+with a spare dagger costs you the dagger about one time in ten, and
+bashing with a blunt weapon wrecks the box a third of the time, along
+with every potion inside. <!-- audit
+2026-12-03 yba-informed review vs NetHack-5.0 source:
+- #force: blade breaks ~0.7%/turn at +0 (lock.c:229-233) against a 6%/turn open chance for a dagger (lock.c:750), so about 1 attempt in 10 loses it; blunt destroys the box 1/3 and shatters potions (lock.c:189-191,252).
+--></p>
 <hr />
 </section>
 </section>
@@ -1134,6 +1186,10 @@ the Dead) needed to enter Moloch’s Sanctum and claim the Amulet.
 <p>Everything in the dungeon is represented by a symbol on the screen.
 Learn to read them at a glance:</p>
 <table>
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 78%" />
+</colgroup>
 <thead>
 <tr>
 <th>Symbol</th>
@@ -1156,6 +1212,10 @@ Learn to read them at a glance:</p>
 <tr>
 <td><code>+</code></td>
 <td>Closed door (or spellbook)</td>
+</tr>
+<tr>
+<td><code>|</code> <code>-</code> (orange)</td>
+<td>Open door; a <code>.</code> gap in a wall is an empty doorway</td>
 </tr>
 <tr>
 <td><code>&lt;</code></td>
@@ -1290,7 +1350,8 @@ priestess tending it. The altar’s alignment matters: if it matches
 yours, you can sacrifice here for good effects. If it doesn’t, the
 resident priest won’t be friendly about your attempts. The priest will
 also accept gold donations in exchange for clairvoyance or a permanent
-AC bonus See <a href="#donating-to-priests">Donating to Priests</a>.</p>
+AC bonus. See <a href="#donating-to-priests">Donating to
+Priests</a>.</p>
 <p><strong>Throne rooms.</strong> A room with a <a
 href="#thrones"><em>throne</em> (<code>\</code>)</a>, a sleeping ruler
 at the throne, and a full court of monsters filling the rest. Sitting on
@@ -1320,9 +1381,17 @@ here.</li>
 corpses. None grants an intrinsic. A human who eats one commits
 cannibalism, and a non-Chaotic sacrifice of one is a serious
 offense.</li>
-<li><strong>Mausoleum.</strong> A small interior chamber with one
-waiting monster (mummy, vampire, lich, or zombie) or a human corpse.
-Open the door carefully.</li>
+<li><strong>Mausoleum.</strong> A sealed one-square crypt in the middle
+of a room, holding one waiting mummy, vampire, lich, or zombie, or a
+human corpse. There is usually no door at all; digging in lets out
+whatever waits there, so leave it sealed unless you’re ready.</li>
+<li><strong>Gardens.</strong> A lit room with fountains and several
+sleeping wood nymphs. They rarely wake on their own. Tiptoe through or
+leave, and never start a fight that wakes the rest. <!-- audit
+2026-12-03 yba-informed review vs NetHack-5.0 source:
+- Mausoleum inner room is 1x1, joined=false, secret door only 20% (themerms.lua:438-455).
+- Garden: lit, fountains, sleeping wood nymphs (themerms.lua:116-127).
+--></li>
 <li><strong>Spider nest, buried zombies, trap room, teleportation
 hub.</strong> Treat these as traps. Spider nests and buried zombies
 scale with depth, so back out and return with what the room calls for.
@@ -2003,9 +2072,14 @@ tasteless.”</td>
 <p>Most of the time, nothing happens. A demon appears about 1/30; on
 shallow levels it may grant a wish instead of attacking, working out to
 roughly 1 wish per 150 quaffs and dropping to zero past Dlvl 20. To take
-the risk: put your items in a bag (cursing protection), engrave <a
-href="#elbereth">Elbereth</a> (demons keep their distance), and have a
-charm- or scare-monster effect ready in case a demon appears.</p>
+the risk: put your items in a bag (cursing protection), and accept that
+a water demon is a real fight. You can’t engrave on a fountain square,
+so Elbereth can’t shelter you while you drink. Keep a scroll of scare
+monster, a wand of sleep, or a sure escape in hand, and don’t fish for
+wishes until you could survive the demon if it says no. <!-- audit
+2026-12-03 yba-informed review vs NetHack-5.0 source:
+- Removed "engrave Elbereth" as fountain-quaffing protection: doengrave refuses on a fountain square ("You can't write on the water!", engrave.c:521-522), and you quaff while standing on it.
+--></p>
 <p><strong>Dipping in a fountain</strong> is how a Lawful character gets
 Excalibur. If you’re at least XL 5, dipping a long sword may transform
 it into <a href="#excalibur-artifact">Excalibur</a>, one of the finest
@@ -2084,9 +2158,15 @@ come at Luck -1, but non-negative Luck guarantees the favorable branch
 when that outcome is rolled. Even when nothing happens, the throne may
 vanish in a puff of logic, so you might get several tries or none at
 all. (Vlad’s throne in the Tower is special: it never vanishes without
-granting a wish first.) Kicking a throne is a different gamble. One kick
-in three, once per throne, dislodges 300–500 gold and up to six gems. Of
-the failed kicks, one in four drops you through a trap door.
+granting a wish first.) Kicking a throne is a different gamble. With
+positive Luck, one kick in three (once per throne) dislodges 300–500
+gold and a gem for each point of Luck plus one, up to six. With bad
+Luck, or once it’s been looted, a kick may smash the throne instead,
+leaving a little gold and no more chances to sit. Of the other kicks,
+one in four drops you through a trap door. <!-- audit
+2026-12-03 yba-informed review vs NetHack-5.0 source:
+- Throne kick: loot needs Luck > 0 and an unlooted throne; gems = min(Luck+1, 6) (dokick.c:1034-1039). Luck < 0 or looted: 1 in 3 destroys the throne for rnd(200) gold (dokick.c:1022-1032).
+-->
 <!-- Throne mechanics: src/sit.c throne_sit_effect(), rnd(6)>4 for 1/3
      activation, rnd(13) for effect, !rn2(3) for vanishing.
      Vlad's throne: special_throne_effect(), cases 1-4 grant wish and
@@ -2396,11 +2476,14 @@ continue through Medusa to the Castle.</p>
 <p><strong><a href="#sokoban">Sokoban</a> or Mines first?</strong> You
 usually encounter the Mines first (Dlvl 2 to 4), but the
 <em>strategic</em> suggestion for most beginners is Sokoban. It’s a
-controlled puzzle crawl with mostly trivial monsters, and the prize at
-the top (reflection or a bag of holding) directly helps <a
-href="#the-gnomish-mines">the Mines</a> run afterward. The Mines are a
-fairer fight after Sokoban: you come back with one of those prizes and a
-few more levels.</p>
+controlled puzzle crawl, and the lower three floors hold only modest
+monsters. The top floor is different: the prize sits inside a treasure
+zoo packed with sleeping monsters, and two of that floor’s “boulders”
+are giant mimics. Arrive at full HP and wake the zoo from its doorway,
+not its middle. The prize (reflection or a bag of holding) directly
+helps <a href="#the-gnomish-mines">the Mines</a> run afterward. The
+Mines are a fairer fight after Sokoban: you come back with one of those
+prizes and a few more levels.</p>
 </section>
 <section id="the-gnomish-mines" class="level4">
 <h4>The Gnomish Mines</h4>
@@ -2437,10 +2520,19 @@ below.</p>
              └──┐····└  └───┘ ─┐·│····┌┘</code></pre>
 <p>The Mines are populated primarily by gnomes and dwarves, with tougher
 variants (gnome lords, dwarf lords, then gnome and dwarf kings)
-appearing as you descend. If you’re playing a gnome or dwarf, most of
-them will be peaceful, which makes the Mines a relatively comfortable
-detour. Everyone else fights through a steady stream of hostile gnomes
-and dwarves.</p>
+appearing as you descend. If you’re a gnome or dwarf, nearly all of them
+will be peaceful, which makes the Mines a comfortable detour. Don’t
+swing at them anyway: killing a peaceful costs alignment and often a
+point of Luck, enough to make your next prayer fail. A lawful human
+(Valkyrie, Samurai, Knight) will find many dwarves peaceful but every
+gnome hostile. Elves, orcs, and everyone else face hostile gnomes and
+dwarves alike. The first Mines level is where the packs catch heroes who
+arrive too early, so fight them in a corridor, one at a time. <!-- audit
+2026-12-03 yba-informed review vs NetHack-5.0 source:
+- Race attitudes: human hatemask includes MH_GNOME (role.c human entry), so gnomes are race_hostile to humans (makemon.c:2285); dwarves (lawful, monsters.h) pass the alignment check for lawful heroes (makemon.c:2283-2291); gnome/dwarf heroes love MH_DWARF|MH_GNOME; orcs hate dwarves.
+- Killing a peaceful: -5 alignment and Luck -1 half the time (mon.c:3679-3680, 3735-3736); Luck < 0 makes prayer fail (pray.c:2155-2156).
+- yba: most heroes stalled on Mines level 1 died there to gnome packs at XL 3-4 (yendorbound/HUMAN_STRATEGY_GAPS.md:107).
+--></p>
 <p>The Mines also have a notorious surprise guest: a mind flayer can
 spawn on any random Mines level outside Minetown, including Mine’s End.
 <em>“You sense a faint wave of psychic energy”</em> on an unexplored
@@ -2453,12 +2545,16 @@ Usually it’s a small settlement with shops and a temple. Visit after you
 can manage the Mines’ packs, or return after Sokoban if the first trip
 turns ugly. The shops let you sell unwanted items for gold and buy
 useful gear. The temple has an altar (check the alignment) and a
-resident priest. If the altar matches your alignment, you’ve found a
-safe place to identify items by dropping them on it. The Minetown priest
-can also grant permanent AC reductions. A qualifying first donation
-grants 2–4 points of intrinsic protection, not just one. The price and
-threshold are easy to misread, so use the full table in <a
-href="#donating-to-priests">Donating to Priests</a>).</p>
+resident priest. Any altar, matching or not, tells blessed from cursed
+when you drop things on it (just not while you’re blind); a co-aligned
+one is also where you’ll want to sacrifice. The Minetown priest can also
+grant permanent AC reductions. A qualifying first donation grants 2–4
+points of intrinsic protection, not just one. The price and threshold
+are easy to misread, so use the full table in <a
+href="#donating-to-priests">Donating to Priests</a>. <!-- audit
+2026-12-03 yba-informed review vs NetHack-5.0 source:
+- Altar BUC flash works on any altar regardless of alignment; only Blind skips it (do.c:363-389 doaltarobj). Removed "if the altar matches your alignment".
+--></p>
 <p>Candles spawn often enough that you’ll usually have enough by
 endgame, but you do need to source seven for the Candelabrum of
 Invocation later. <strong>Izchak’s lighting store</strong> in Minetown
@@ -2487,10 +2583,11 @@ href="#a-note-on-mimics"><strong>mimics</strong></a> disguised as gray
 stones, plus a real <strong>cursed loadstone</strong> that looks just
 like it and welds to your pack. Searching (<code>s</code>) beside a
 suspect stone exposes any mimic on the spot; a real stone just sits
-there. That leaves the luckstone and the loadstone, which a shop tells
-apart by price ($60 versus $1). Don’t lean on the kick test here —
-wedged in its niche, even a real luckstone can thump like a
-loadstone.)</p>
+there. Search from full HP, though: what you uncover may be a giant
+mimic, and it will be stuck to you before you can step away. That leaves
+the luckstone and the loadstone, which a shop tells apart by price ($60
+versus $1). Don’t lean on the kick test here: wedged in its niche, even
+a real luckstone can thump like a loadstone.)</p>
 </section>
 <section id="sokoban" class="level4">
 <h4>Sokoban</h4>
@@ -2527,17 +2624,21 @@ reinforced).</p>
 - strategy aligned with NetHackWiki Sokoban, Amulet of reflection: prize/cheat-luck-penalty mechanics and the "solve honestly for the prize" advice match (https://nethackwiki.com/wiki/Sokoban, https://nethackwiki.com/wiki/Amulet_of_reflection)
 - pushing a boulder exercises Strength via exercise(A_STR, TRUE) (hack.c boulder push handler); Stressed encumbrance exercises Str too but applies HP cost via near_capacity checks (attrib.c, eat.c:3197+)
 --></p>
-<p>Each level has exactly one correct solution. If you push a boulder
-into a corner where it blocks your progress there is no way to start
-over. You’re left with a few ways to cheat, which might or may not help:
-<strong>squeeze past</strong> the boulder (drop your stuff to fit),
-<strong>dig the boulder</strong> with a wielded pick-axe or mattock, or
-<strong>fracture it</strong> with force bolt or a wand of striking (a
-scroll of earth and polymorph also count). Each of these costs a point
-of Luck and breaks the Sokoban conduct. The walls themselves are
-non-diggable on every Sokoban level, and pits cannot be bypassed. Even
-flying or levitation will not carry you over an open pit; the air
-currents pull you down anyway. You can climb back out after falling.</p>
+<p>Two house rules first: in Sokoban you can push boulders only
+orthogonally, never diagonally, and you can’t slip diagonally between
+two boulders or a boulder and a wall. Plan every move with that in mind.
+Each level has a known solution but few second chances. If you push a
+boulder into a corner where it blocks your progress there is no way to
+start over. You’re left with a few ways to cheat, which may or may not
+help: <strong>squeeze past</strong> the boulder (drop your stuff to
+fit), <strong>dig the boulder</strong> with a wielded pick-axe or
+mattock, or <strong>fracture it</strong> with force bolt or a wand of
+striking (a scroll of earth and polymorph also count). Each of these
+costs a point of Luck and breaks the Sokoban conduct. The walls
+themselves are non-diggable on every Sokoban level, and pits cannot be
+bypassed. Even flying or levitation will not carry you over an open pit;
+the air currents pull you down anyway. You can climb back out after
+falling.</p>
 <p>The prize at the top is either a <strong>bag of holding</strong> or
 an <strong>amulet of reflection</strong>, both extremely valuable; the
 <a href="#sokoban-solutions">Sokoban Solutions appendix</a> documents
@@ -2547,7 +2648,15 @@ inventory at reduced weight. An amulet of reflection bounces ray attacks
 back at their casters.</p>
 <p>The prize remains available after an infraction. The lost Luck does
 not clear when you finish a level; it drifts one point toward zero every
-600 turns, unless an unblessed luckstone holds it there.</p>
+600 turns, unless an unblessed luckstone holds it there. That matters
+more than it sounds: at Luck -1 your prayers fail outright. One Sokoban
+shortcut can leave you without your emergency prayer for up to 600
+turns, and for good if you’re carrying an uncursed luckstone. <!-- audit
+2026-12-03 yba-informed review vs NetHack-5.0 source:
+- Sokoban: no diagonal boulder pushes (hack.c:441-442) and no diagonal squeezing (cant_squeeze_thru returns 3, hack.c:973-974); "exactly one solution" softened (maps fixed, push orders vary).
+- Guilt = Luck -1 (trap.c:7073-7079); Luck < 0 fails prayer (pray.c:2155-2156); recovery at 600-turn boundaries, frozen by an unblessed luckstone (timeout.c:604-607).
+- Top floor: filled zoo and two giant mimics appearing as boulders (soko1-1.lua:83-84,100; soko1-2.lua:86-87,102).
+--></p>
 <p><strong>Monsters behind boulders.</strong> A monster trapped behind a
 boulder can’t get to you, but you can still get to it: <strong>thrown
 daggers or darts fly straight over a boulder</strong>, and most attack
@@ -2733,11 +2842,11 @@ addition. A small anachronism.</p>
 -->
 <p>Fort Ludios is the stronghold of Croesus. It is optional and easy to
 miss: the portal appears between Dlvl 11 and Medusa, always inside a
-sealed vault, so dig in or break the door. The alarm wakes sixteen
-soldiers and a lieutenant. Four dragons guard the storerooms; a stone
-giant and four giant eels patrol the moat. Croesus waits on the throne
-and hits hard enough that you should shoot or zap him across the
-moat.</p>
+sealed vault, so dig or teleport in (and expect the vault guard to come
+asking questions if you linger). The alarm wakes sixteen soldiers and a
+lieutenant. Four dragons guard the storerooms; a stone giant and four
+giant eels patrol the moat. Croesus waits on the throne and hits hard
+enough that you should shoot or zap him across the moat.</p>
 <p>The level is non-diggable and blocks ordinary teleportation. Leave by
 the portal or by level teleport. The treasury holds 36,000 to 54,000 zm
 across sixty squares, with a land mine or spiked pit under roughly a
@@ -2771,7 +2880,7 @@ scattered around (those used to be adventurers).</p>
 <blockquote>
 <p><em>Arien Malec collected crossing strategies from RGRN posters back
 in the early 2000s, with input from Pat Rankin, Geoduck, Topi Linkala,
-and others. That is a condensed version of his guide.</em></p>
+and others. What follows is a condensed version of his guide.</em></p>
 </blockquote>
 <p>The level stacks three challenges on one island: <strong>crossing the
 water</strong> that surrounds it, the <strong>giant eels</strong>
@@ -2823,9 +2932,14 @@ can still grab you in adjacent water.</li>
 <li><strong>Wand of cold.</strong> Zap the water to freeze a path of
 ice. Every other step may make you slip and lose two turns, and fire can
 melt the path again, but it gets you across.</li>
-<li><strong>Scroll of earth.</strong> Creates boulders that fall into
-the water, making a boulder bridge. Slow but works if you have nothing
-else.</li>
+<li><strong>Scroll of earth.</strong> Boulders drop into the surrounding
+water and can fill it, building a boulder bridge. An uncursed scroll
+also drops one on <em>you</em>, so read a blessed one or wear a hard hat
+first. <!-- audit
+2026-12-03 yba-informed review vs NetHack-5.0 source:
+- Unconfused, non-blessed earth also calls drop_boulder_on_player (read.c:1968-1970); a hard helmet limits the hit to 2.
+- Fort Ludios portal: vaults have no door (mklev.c vault room); "break the door" removed.
+--></li>
 <li><strong>Polymorph</strong> into a flying or swimming creature. Risky
 if you lack <a href="#special-and-utility">polymorph control</a>.</li>
 <li><strong>Jumping boots or the knight’s jump.</strong> Can leap across
@@ -3063,7 +3177,7 @@ and you fall in regardless.</p>
 </tr>
 <tr>
 <td>Sleeping gas trap</td>
-<td>Leaves you helpless for several turns</td>
+<td>Puts you to sleep for up to 25 turns</td>
 <td>Sleep resistance</td>
 </tr>
 <tr>
@@ -3277,8 +3391,13 @@ harmlessly. What gets through is acid: a yellow dragon’s breath, or a
 potion of acid shattered against the bars. The potion is the handy one.
 Wield it and force-fight (<code>F</code>) into the bars, and the splash
 dissolves them away. And if you happen to be chained to a heavy iron
-ball, you can wield the ball and batter the bars apart by hand, though
-it takes about twenty-five swings.</p>
+ball (or carry a war hammer), you can wield it and batter the bars apart
+by hand, though it takes about twenty-five swings. Bars set in
+undiggable walls shrug off even acid. <!-- audit
+2026-12-03 yba-informed review vs NetHack-5.0 source:
+- War hammer breaks bars on the same roll as the iron ball (mthrowu.c:1471-1481); undiggable bars resist acid (nodissolve, mthrowu.c:1425,1443-1444).
+- Sleeping gas trap: fall_asleep(-rnd(25)) (trap.c:1578).
+--></p>
 <p>Usually, dig around them. Bars sit in a niche cut into a room wall,
 so digging diagonally past them or through the back wall reaches the
 contents without touching the bars. What’s usually behind: a scroll of
@@ -3340,15 +3459,19 @@ water, eat wolfsbane, or <code>#pray</code>.</td>
 acid, or <code>#pray</code>.</td>
 </tr>
 <tr>
-<td><em>“You are turning into a green slime.”</em></td>
-<td>Green-slime contagion. Burn it off (read a fire scroll, cast
-fireball on yourself, or self-zap a wand of fire), or
-<code>#pray</code>.</td>
+<td><em>“You are turning a little green.”</em></td>
+<td>Green-slime contagion, first warning. Burn it off (read a fire
+scroll, cast fireball on yourself, or self-zap a wand of fire), or
+<code>#pray</code>. Later stages read <em>“Your limbs are getting
+oozy”</em> and <em>“…turning into a green slime”</em>; by then you have
+only a few turns.</td>
 </tr>
 <tr>
 <td><em>“You feel deathly sick.”</em></td>
-<td>Terminal illness (Pestilence, Demogorgon). Quaff extra healing, eat
-eucalyptus, or <code>#pray</code>.</td>
+<td>Food poisoning from a tainted (too old) corpse, or a disease attack
+from Pestilence or Demogorgon. You have about 10–20 turns. Apply a
+unicorn horn, quaff extra or full healing, eat a eucalyptus leaf, or
+<code>#pray</code>.</td>
 </tr>
 </tbody>
 </table>
@@ -3369,7 +3492,7 @@ eucalyptus, or <code>#pray</code>.</td>
 <tbody>
 <tr>
 <td><em>“You have a sad feeling for a moment, then it passes.”</em></td>
-<td>Your pet just died offscreen.</td>
+<td>Your pet just died on this level, out of your sight.</td>
 </tr>
 <tr>
 <td><em>“You hear bubbling water.”</em><br><em>“You hear water falling
@@ -3611,7 +3734,7 @@ you think you do.</td>
 <td><em>“You feel rather itchy under your mummy wrapping.”</em></td>
 <td>You just read a scroll, zapped a wand, or cast a spell of
 invisibility, but the mummy-wrapping cloak blocked it. You’re not
-invisible — and you’ve just confirmed the scroll/wand is
+invisible, and you’ve just confirmed the scroll or wand is
 invisibility.</td>
 </tr>
 <tr>
@@ -3670,7 +3793,12 @@ monster is adjacent.</p>
 - Fire_resistance survives lava damage but still gets trapped: lava_effects sets utrap TT_LAVA on the fire-res branch (trap.c:6964-6968)
 -->
 <p>Not every fatal threat kills instantly. The message tells you how
-long you have and what to reach for.</p>
+long you have and what to reach for. Prayer appears below only on the
+assumption that you haven’t prayed recently: in the first hundred turns
+or so of a game even an emergency prayer is too soon, and after any
+prayer you should count on waiting near a thousand turns. Spend your
+prayer on hunger and it won’t be there for the cockatrice, so carry the
+item answer too.</p>
 <table>
 <colgroup>
 <col style="width: 23%" />
@@ -3723,7 +3851,8 @@ horn, prayer</td>
 <td>Eel or kraken wrap</td>
 <td>The monster swings itself around you</td>
 <td style="text-align: right;">The next landed wrap can drown</td>
-<td>Magical breathing, kill or teleport the monster</td>
+<td>Magical breathing, an oilskin or greased cloak, kill or teleport the
+monster</td>
 </tr>
 <tr>
 <td>Strangulation</td>
@@ -3760,10 +3889,12 @@ out, or pray. Fire resistance stops the burn, not the sinking.</p>
 <p><strong>Drowning (being held).</strong> When grabbed by an eel or
 kraken in water, the next wrap that lands can drown you. The drown check
 uses the eel’s tile, so levitation, water walking, and encumbrance
-status are irrelevant once the grab lands. <strong>Cures:</strong>
-magical breathing (amulet or spell), kill or teleport the eel before it
-pulls you under, or avoid water entirely. See <a
-href="#drowning">Drowning</a> above for the full picture.</p>
+status are irrelevant once the grab lands. <strong>Cures:</strong> an
+amulet of magical breathing (or a form that doesn’t breathe); an oilskin
+cloak or any greased cloak, which the eel just slides off; kill or
+teleport the eel before it pulls you under; or stay away from the
+water’s edge. See <a href="#drowning">Drowning</a> above for the full
+picture.</p>
 <p><strong>Strangulation.</strong> An amulet of strangulation kills in
 six turns. Remove it immediately if it is not cursed. Otherwise uncurse
 it with remove curse or holy water, or pray.</p>
@@ -3852,8 +3983,16 @@ or better can finish the word.</td>
 ordinary erosion:</p>
 <ul>
 <li><strong>Fragile (dust).</strong> A monster stepping on the square
-smudges one character. In dust, an Elbereth lasts as long as the floor
-stays clear.</li>
+smudges one letter, and so do your own feet: every so often (roughly
+once in a hundred turns of standing there) you scuff a letter or three.
+Dust also blurs as you write it. About one finger-written Elbereth in
+four comes out misspelled, and <em>“You write in the dust”</em> prints
+either way. After writing, read the square with <code>:</code> to check,
+and check again during a long rest. <!-- audit
+2026-12-03 yba-informed review vs NetHack-5.0 source:
+- Each dust/blood letter has a 1/25 chance to become a random symbol when written (engrave.c:1245-1248): 1-(24/25)^8 = 28% for Elbereth. yba LESSONS.md:11284-11294: the bot trusted the write message; the look is authoritative.
+- The hero's own feet wipe 1-3 letters with chance 1/(40+3*Dex) per turn (allmain.c:361-362, engrave.c:265-268); fighting and throwing also wipe (uhitm.c:553, dothrow.c:138).
+--></li>
 <li><strong>Semi-permanent (scratched into the floor).</strong> Each
 monster step has a one-in-26 chance to chip a character. It lasts much
 longer than dust, but not forever.</li>
@@ -3984,10 +4123,17 @@ on top defiles it, so step off when you mean to fight back.</p>
 <h5>Practical use</h5>
 <p>In an emergency, write Elbereth in the dust with your finger. It
 costs no item but does consume your action, so write before contact.
-Most monsters will back off and let you act. Once the immediate danger
-passes, you can either step off the dust ward to keep it for next time
-(it survives until a monster steps on the square), or upgrade to
-something more durable.</p>
+Most monsters will back off and let you act. Elbereth only stops
+monsters from hitting you hand to hand, though. An archer,
+dagger-thrower, wand-user or spellcaster standing a few squares off
+keeps shooting, so a ward in the middle of a room full of gnome lords
+with crossbows is just a nicer place to be shot. Against ranged
+attackers, break line of sight instead. <!-- audit
+2026-12-03 yba-informed review vs NetHack-5.0 source:
+- monmove.c:559-566 sets scared only when the monster is adjacent (nearby); ranged attacks from 2+ squares continue. yba LESSONS.md:1743-1745: a hero on an exact Elbereth at 9/30 HP while gnomes kept firing.
+--> Once the immediate danger passes, you can either step off the dust
+ward to keep it for next time (it survives until a monster steps on the
+square), or upgrade to something more durable.</p>
 <p>For a permanent safe spot, useful for stashing items, resting at a
 fixed retreat point, or anchoring a corridor fight, burn the word with a
 wand of fire or lightning. One turn, no interruption risk, and no
@@ -4000,7 +4146,7 @@ A wand of fire, lightning, cold, or digging still works from above.
 You’ll see “you gesture toward the floor below you” first, but the burn
 lands anyway.</p>
 <p><strong>Never engrave on an altar or a grave.</strong> On an altar,
-writing anything — Elbereth included — engraves <em>nothing</em> and
+writing anything, Elbereth included, engraves <em>nothing</em> and
 angers your god: you lose Wisdom and alignment on your own altar, or
 Luck on any other. So the reflex to scrawl Elbereth when a monster
 corners you at an altar backfires; step off first. Engraving an
@@ -4010,17 +4156,19 @@ at all.</p>
 <p>A <strong>scroll of scare monster</strong> dropped on the floor is
 Elbereth’s stronger cousin. Stand on it and most monsters keep their
 distance, and it beats the ward on three counts: it still works in
-Gehennom and on the Astral Plane where Elbereth is dead, it repels
-minotaurs and blind monsters that walk through Elbereth, and you can
-fight from it freely, since it is not an engraving and so never defiles
-or costs you the hypocrite alignment hit. It doesn’t erode, and its
-square stays off-limits even when you step away. Its weakness is pickup:
-taking it may destroy it (cursed scrolls crumble on the first pickup,
-uncursed on the second), so leave it where you want the safe spot. The
-Castle wand chest is parked on top of a cursed one for exactly that
-reason. You can also spot one in a shop before buying: stand on an
-unidentified scroll, and if your pet backs away, it’s a scare monster
-scroll, identified without a risky pickup.</p>
+Gehennom and on the Astral Plane where Elbereth is dead (though
+<code>@</code> humans and elves, named uniques, and shopkeepers or
+priests on their home ground still ignore it), it repels minotaurs and
+blind monsters that walk through Elbereth, and you can fight from it
+freely, since it is not an engraving and so never defiles or costs you
+the hypocrite alignment hit. It doesn’t erode, and its square stays
+off-limits even when you step away. Its weakness is pickup: taking it
+may destroy it (cursed scrolls crumble on the first pickup, uncursed on
+the second), so leave it where you want the safe spot. The Castle wand
+chest is parked on top of a cursed one for exactly that reason. You can
+also spot one in a shop before buying: stand on an unidentified scroll,
+and if your pet backs away, it’s a scare monster scroll, identified
+without a risky pickup.</p>
 </section>
 </section>
 </section>
@@ -4137,11 +4285,14 @@ looks like this:</p>
 </tbody>
 </table>
 <p>Negative AC is rolled afresh on each attack, and monster level still
-adds to the chance to hit. At AC -20 an ogre connects about one swing in
-four, while a level-15 monster lands roughly two in three. Many
-late-game threats use special attacks (breath weapons, spells, gaze
-attacks) that ignore AC entirely. You can be wearing impenetrable armor
-and a disenchanter will still ruin your day.</p>
+adds to the chance to hit. It also pays twice: each hit that does land
+is softened by a random amount up to your AC below zero, so at AC -10 an
+ogre’s club loses about five points of damage on every connection. At AC
+-20 an ogre connects about one swing in four, while a level-15 monster
+lands roughly two in three. Many late-game threats use special attacks
+(breath weapons, spells, gaze attacks) that ignore AC entirely. You can
+be wearing impenetrable armor and a disenchanter will still ruin your
+day.</p>
 <p><strong>Seven slots, four paths down.</strong> You can wear seven
 pieces at once: body suit, cloak, helmet, gloves, boots, shield, and
 shirt. Filling every slot with ordinary armor gets you from AC 10 to
@@ -4322,8 +4473,14 @@ to-hit and damage penalty by skill rank (−9/−7/−5/−3 to hit, −3/−1/0
 damage from Unskilled through Expert), and the loadout must be melee on
 both sides. No shield, no launcher, no thrown projectiles. Only
 <strong>Rogue</strong> and <strong>Samurai</strong> reach Expert;
-Valkyrie and Knight cap at Skilled; Barbarian at Basic. Rangers,
-Healers, Monks, and Wizards cannot use the style.</p>
+Valkyrie, Knight and Tourist cap at Skilled; Barbarian and Archeologist
+at Basic. Cavemen, Healers, Monks, Priests, Rangers and Wizards cannot
+use the style at all. Each two-weapon hit also gets only three-quarters
+of your Strength damage bonus. <!-- audit
+2026-12-03 yba-informed review vs NetHack-5.0 source:
+- Two-weapon caps from the role skill tables: Arc Basic, Bar Basic, Kni Skilled, Rog Expert, Sam Expert, Tou Skilled, Val Skilled (u_init.c:275,300,371,436,486,521,544); could_twoweap needs two AT_WEAP attacks in the role monster (mondata.h:129-132), which Cav/Hea/Pri/Ran/Wiz lack (Monk none). The 2026-05-19 "Rangers CAN two-weapon" note was wrong.
+- Strength bonus x3/4 when two-weaponing (uhitm.c:1473-1474). Negative AC damage reduction rnd(-AC) (mhitu.c:1204-1211).
+--></p>
 <p><strong>When the second swing pays off.</strong> The extra hit is
 worth its to-hit penalty only when your hit chance is already high and
 your damage is healthy. At Expert (−3/+1) with high enchantment against
@@ -4413,10 +4570,17 @@ you lose attrition fights, so commit fast, zap, or run before contact.
 Ratio below 1.0: every step you take is a free move.</p>
 <p><strong>Keep an exit at your back.</strong> Keep at least one square
 open toward your fallback: a staircase, a known corridor, an Elbereth
-square. Stairs are the best of these. Most monsters stay behind, though
-soldiers, watchmen, vampires, trolls, wraiths, and imps may follow when
-adjacent. On the return trip, expect the rest of the pack to be waiting
-at the stair.</p>
+square. Stairs are the best of these. Most monsters stay behind. Only
+stalkers follow, and only from an adjacent square: soldiers and
+watchmen, zombies, vampires, trolls, wraiths, imps, ghosts, and most
+major demons. A monster that is fleeing (one your Elbereth just scared,
+say) won’t follow. Going up hurt, healing on the other side and coming
+back down is not cowardice; it’s how heroes who survive the middle game
+get through it. On the return trip, expect the rest of the pack to be
+waiting at the stair. <!-- audit
+2026-12-03 yba-informed review vs NetHack-5.0 source:
+- Followers: M2_STALK only, adjacent and not fleeing (dog.c:820, mondata.c:1211-1226 levl_follower), plus anything while you carry the Amulet. yba LESSONS.md:10984-10994: retreat upstairs, heal, return was how heroes progressed.
+--></p>
 <p><strong>Doors and diagonals.</strong> You cannot move diagonally
 through a doorway, so approach and leave orthogonally. <strong>Closing a
 door</strong> (<code>c</code> + direction) stops any monster that lacks
@@ -4476,8 +4640,9 @@ monster has to <em>see</em> you for conflict to affect it (so blind or
 out-of-sight monsters keep their wits), and the chance scales with your
 <strong>Charisma</strong>. High Cha makes it noticeably more reliable.
 Low Cha makes it flaky.</p>
-<p><strong>Elbereth for emergencies.</strong> Write it, stand on it,
-recover. The monsters will mill around you looking confused and angry,
+<p><strong>Elbereth for emergencies.</strong> Write it, check it, stand
+on it, recover (and if anything out there shoots, break line of sight
+instead). The monsters will mill around you looking confused and angry,
 which is exactly how you want them. Step off Elbereth before resuming
 the fight. Any attack from on top defiles the engraving and costs you
 alignment (“you feel like a hypocrite”). Elbereth is a rest stop, not a
@@ -4576,13 +4741,16 @@ than you, or have one attack you cannot afford to take.</p>
 killer.</strong> The danger is the layout: Mines rooms are large open
 caves where four or five armed opponents have plenty of room to swarm
 around you. Use ranged attacks, or look for natural pinch points where
-the cave walls narrow. Dwarves hit harder than gnomes, and gnomish
-wizards (the first spellcasting enemy you meet) blast you with psychic
-bolts and can heal and hasten themselves. Lords and kings appear deeper,
-with differently colored <code>G</code> and <code>h</code> glyphs. Scout
-the first Mines level, but come back with about XL 5, AC 5 or better,
-full HP, a throwing stack, and one escape item. Sleep resistance helps,
-but is not a reason to wait forever.</p>
+the cave walls narrow. Dwarves hit far harder than gnomes: one swinging
+a mattock does up to 12 damage a blow, enough to drop a fresh hero in
+two hits, so treat every <code>h</code> carrying a pick or mattock as
+the most dangerous thing in the Mines (and take its tool when it dies).
+Gnomish wizards (the first spellcasting enemy you meet) blast you with
+psychic bolts and can heal and hasten themselves. Lords and kings appear
+deeper, with differently colored <code>G</code> and <code>h</code>
+glyphs. Scout the first Mines level, but come back with about XL 5, AC 5
+or better, full HP, a throwing stack, and one escape item. Sleep
+resistance helps, but is not a reason to wait forever.</p>
 <p><strong>Sleep without resistance is a near-instadeath.</strong> A
 homunculus (<code>i</code>) bite, a sleeping-gas trap, or later an
 orange dragon or Nazgul breath puts you to sleep for several turns. If
@@ -4629,7 +4797,11 @@ path of retreat.</p>
 <p><strong>Floating eyes</strong> (<code>e</code>). Hit one in melee and
 you’re paralyzed for 3 to 210 turns, about 100 on average; whatever
 passes by during the nap kills you. Kill at range, then eat the corpse
-for <a href="#senses-and-perception">telepathy</a>.</p>
+for <a href="#senses-and-perception">telepathy</a>. If one blocks a
+corridor and you have nothing to throw, put on a blindfold or towel
+first: an eye you can’t see can’t freeze you. Reflection and free action
+protect you too. Never melee one with your eyes open, and never by
+accident: watch for blue <code>e</code>s when moving in the dark.</p>
 <p><strong>Minotaurs</strong> (<code>H</code>, in <a
 href="#the-castle">the Castle</a> and maze levels of <a
 href="#gehennom">Gehennom</a>). Three attacks (two 3d10 claws and a 2d8
@@ -4658,14 +4830,20 @@ hostile when you return. A scroll of fire destroys shop goods you are
 liable for. Save the price-ID session for outside.</p>
 <p><strong>Mount slips and riding accidents.</strong> Getting on a steed
 rolls against your experience level plus the steed’s tameness; a failure
-costs 10 to 14 HP. The dangerous cases are a cursed or greased saddle
-(the slip is essentially guaranteed and the fall hurts). The Confused or
-Fumbling or Glib cases have worse odds, and a fresh pet at XL 2 throws
-you 9 times in 20; a barely tame one does so about 17 times in 20.</p>
+costs 10 to 14 HP. The dangerous cases are a cursed or greased saddle,
+or being Confused, Fumbling, Glib, or wounded in the legs: then you
+always slip. Otherwise a fresh pet throws an XL 1 hero 9 times in 20 (8
+in 20 at XL 2), and a barely tame one about 17 times in 20. Each slip
+costs 10 to 14 HP, so don’t practise at low HP.</p>
 <p><strong>Pet kills.</strong> Kittens, little dogs, housecats, and
-ponies all appear on the death list, almost always because the player
-put on a ring of conflict and forgot to take it off. Remove the ring
-before walking back to your pet.</p>
+ponies all appear on the death list. Some are wild ones that caught a
+low-level hero, some are someone else’s former pet on a bones level, and
+some are your own pet turned against you by a ring of conflict you
+forgot to take off. Remove the ring before walking back to your pet.
+<!-- audit
+2026-12-03 yba-informed review vs NetHack-5.0 source:
+- Mount slip certain when Confused/Fumbling/Glib/wounded legs/cursed or greased saddle (steed.c:338-341); else ulevel + mtame < rnd(20), starting tameness 10.
+--></p>
 <p><strong>Boiling and shattering potions.</strong> A potion dropped on
 Gehennom’s hot floor breaks about half the time, harmlessly. Fire
 reaching the potions in your pack is what can boil them and kill you.
@@ -4692,8 +4870,15 @@ prayer cooldown and what counts as “trouble” worth a prayer.</p>
 removes your role’s own species from the world (Valkyrie, Wizard,
 Samurai). You become the genocide. Don’t read scrolls under confusion
 unless you already know what they are.</p>
-<p><strong>Scroll of earth on yourself.</strong> Buried under a pile of
-boulders you summoned on your own head.</p>
+<p><strong>Scroll of earth on yourself.</strong> Unless the scroll is
+blessed, one of the boulders lands on <em>you</em>: up to 20 damage, cut
+to 2 if you wear a hard helmet. A low-level hero who reads an unknown
+scroll at a few HP can die this way (our test bot lost one on the very
+first floor). On a Sokoban level, reading one also costs you Luck.
+<!-- audit
+2026-12-03 yba-informed review vs NetHack-5.0 source:
+- Earth: non-blessed drops one boulder on the reader (read.c:1965-1971), boulder damage d20 capped at 2 by a hard helmet (read.c:2318-2323); Sokoban guilt (read.c:1952). yba LESSONS.md:24591: an XL1 opening-floor earth read killed seed20378.
+--></p>
 <p>Most early deaths are ordinary fights allowed to run one exchange too
 long.</p>
 </section>
@@ -4774,9 +4959,17 @@ size. Anything that tries to pick “you” up snaps the spell.</p>
 <h4>A Note on Werecreatures</h4>
 <p>A bite from a <strong>werejackal, wererat, or werewolf</strong> can
 infect you with <strong>lycanthropy</strong>, and the infection, not the
-bite, is the danger. You then transform into the beast at random,
-roughly every 60 to 80 turns and more often at night. Each shift forces
-you out of your armor; a werewolf destroys your body armor and shirt but
+bite, is the danger. Only the animal form (<code>d</code> or
+<code>r</code>) carries the disease: about one bite in four infects you,
+and you’ll know at once from <em>“You feel feverish.”</em> A cloak’s
+magic cancellation often stops it. The animal form respects Elbereth;
+the human <code>@</code> form ignores the ward but can’t infect you. It
+still swings a weapon, though, and can summon help. Kill the
+<code>@</code> form fast, preferably at range, rather than waiting on a
+ward it walks through.</p>
+<p>Once infected, you transform into the beast at random, about once
+every 80 turns on average, or every 60 at night. Each shift forces you
+out of your armor; a werewolf destroys your body armor and shirt but
 drops the cloak intact, then leaves you in a weak beast body. You revert
 on your own, but a mid-fight transform leaves you stripped at the worst
 possible moment.</p>
@@ -4784,11 +4977,16 @@ possible moment.</p>
 The summoned animals respect it, but the werecreature’s human
 <code>@</code> form walks through, so keep an exit as well.</p>
 <p><strong>Curing it.</strong> Quaff <strong>holy water</strong>,
-<code>#pray</code>, or eat a <strong>sprig of wolfsbane</strong>. Summon
-a pet army first, though: a few turns in beast form spent on
-<code>#monster</code> call up wolves (or rats or jackals) that
-<strong>stay tame after you cure</strong>, a free pack you can later
-grow into something fiercer at a polymorph trap.</p>
+<code>#pray</code>, or eat a <strong>sprig of wolfsbane</strong>. If you
+happen to be in beast form already, <code>#monster</code> calls up
+wolves (or rats or jackals) that <strong>stay tame after you
+cure</strong>. It’s a nice consolation prize, but don’t put off the cure
+waiting for it: every unplanned change strips your armor, and a werewolf
+change destroys your body armor outright. <!-- audit
+2026-12-03 yba-informed review vs NetHack-5.0 source:
+- Infection: AD_WERE on the animal forms only, 1 bite in 4, negated by MC (uhitm.c:4295-4301, 86-87); "You feel feverish".
+- Change odds !rn2(80 - 20*night()) (allmain.c:328-330); werewolf form destroys body armor and shirt (polyself.c:1209-1244). yba campaign #3537: werewolf lycanthropy broke armor mid-turn. Removed "summon a pet army first".
+--></p>
 <p>A potion of polymorph or a polytrap, while you’re infected, turns you
 into your <em>were-form</em> rather than a random monster, and doesn’t
 cure you.</p>
@@ -4836,13 +5034,17 @@ you most want to kill for their skin, and also the ones most likely to
 make you regret trying.</p>
 <p><strong>Silver</strong> dragon scale mail grants reflection, turning
 away most ray attacks.</p>
-<p><strong>Black</strong> dragons disintegrate everything you’re wearing
-along with you, including your magic resistance. Carry reflection or eat
-enough black dragons to grow <a
-href="#damage-resistances">disintegration resistance</a> before going
-where they live. Their scale mail grants disintegration resistance plus
-<a href="#damage-resistances">drain resistance</a>, a rare extrinsic
-source of the latter.</p>
+<p><strong>Black</strong> dragons breathe disintegration, and magic
+resistance is no help. If you wear a shield, the blast destroys the
+shield and spares you; with no shield it takes your suit and cloak
+instead; with neither, it takes you. Carry reflection, or grow <a
+href="#damage-resistances">disintegration resistance</a>, before going
+where they live. <!-- audit
+2026-12-03 yba-informed review vs NetHack-5.0 source:
+- Disintegration breath: resistant immune; else destroys shield first, then suit and cloak, then you (zap.c:4511-4536). MR not involved.
+--> Their scale mail grants disintegration resistance plus <a
+href="#damage-resistances">drain resistance</a>, a rare extrinsic source
+of the latter.</p>
 <p><strong>Yellow</strong> dragon scale mail gives more than its label.
 Listed power is acid resistance, but it also grants <strong>stoning
 resistance</strong>, the same outright immunity acid blob corpses give.
@@ -4911,10 +5113,10 @@ wraiths in the upper Quest and throughout Gehennom for experience
 levels. A <em>cursed</em> scroll of genocide naming “wraith”
 reverse-genocides four to six fresh wraiths at your feet, a ready-made
 banquet if you can drop each one in the turn it arrives. The classic
-setup is to stand on stairs (so you can escape if it goes wrong), drop a
-stack of cursed scrolls, and graze. Some ascending heroes credit a
-wraith binge for the experience levels that carried them through
-Gehennom.</p>
+setup is to stand on the up stairs (so you can leave if it goes wrong),
+read the cursed scrolls one at a time, and graze. Some ascending heroes
+credit a wraith binge for the experience levels that carried them
+through Gehennom.</p>
 </section>
 <section id="seduction" class="level4">
 <h4>A Note on Seduction</h4>
@@ -4925,13 +5127,14 @@ Gehennom.</p>
 - stripped items go to inventory, not dropped on the floor (mhitu.c:2351 calls remove_worn_item which just unequips into inventory, steal.c:213)
 - level-drain outcome is fatal at XL 1 — do not farm a foocubus at low level (exper.c:232-238 losexp at u.ulevel==1 with non-null drainer calls done(DIED))
 -->
-<p>The <strong>amorous demon</strong> (<code>&amp;</code>, gray) appears
-as a <strong>succubus</strong> to male heroes and an
-<strong>incubus</strong> to female ones. A same-sex foocubus just claws
-at you and never starts the seduction. The encounter is a Cha+Int
-gamble: five bad outcomes vs. five good ones, plus a payment phase.
-Handled badly it can drain a level, an attribute, and 6–15 HP; handled
-well it grants a level, an attribute, full HP, and extra max Pw.</p>
+<p>The <strong>amorous demon</strong> (<code>&amp;</code>, gray) arrives
+as a <strong>succubus</strong> or an <strong>incubus</strong> at random.
+If it’s the opposite sex from your hero it tries seduction; a same-sex
+foocubus just claws at you and never starts the seduction. The encounter
+is a Cha+Int gamble: five bad outcomes vs. five good ones, plus a
+payment phase. Handled badly it can drain a level, an attribute, and
+6–15 HP; handled well it grants a level, an attribute, full HP, and
+extra max Pw.</p>
 <p><strong>Mechanics.</strong> The demon must be adjacent and not on
 cooldown. It strips off your worn armor one piece at a time (cloak,
 suit, boots, gloves, shield, helm, shirt). The items are unequipped to
@@ -4981,7 +5184,7 @@ demons charge 1/5). Being asleep or otherwise unresponsive defers the
 attempt entirely.</p>
 <p><strong>Strategic note.</strong> At high Cha+Int the encounter is
 net-positive, and the armor-removal step strips <em>cursed</em> worn
-pieces too, an amorous demon can be the cheapest curse-removal in the
+pieces too, so an amorous demon can be the cheapest curse-removal in the
 dungeon. Some players keep one alive to farm XP and attributes. Don’t
 try this at experience level 1, though: the level-drain outcome is
 fatal.</p>
@@ -5050,17 +5253,19 @@ so you can reload them, and the <code>#terrain</code> command reveals
 the whole level’s map. Explore mode disables scoring and tags your
 end-of-game record as a “discover game” so it doesn’t compete with real
 runs.</p>
-<p><strong>Bones levels.</strong> When a hero dies on certain levels —
-most ordinary Dungeons-of-Doom levels at Dlvl 4 or deeper, plus Minetown
-and Quest filler levels (but <em>not</em> Sokoban, Mines’ End, the
-Castle, any level of Vlad’s Tower, or the planes) — the game saves the
-level as a <strong>bones file</strong>. A future game has a flat 1-in-3
-chance of loading that bones file in place of generating that level from
-scratch (the odds don’t climb with depth; it’s leaving bones behind that
-grows likelier deeper down). The overview records <em>“Final resting
-place for…”</em>. The entry message <em>“This place looks
-familiar…”</em> appears only when the bones came from one of your own
-former characters.</p>
+<p><strong>Bones levels.</strong> When a hero dies on most ordinary
+Dungeons-of-Doom levels at Dlvl 4 or deeper, or on Minetown or a Quest
+filler level (but <em>not</em> Sokoban, Mines’ End, the Castle, any
+level of Vlad’s Tower, or the planes), the game may save the level as a
+<strong>bones file</strong>. A future game has a flat 1-in-3 chance of
+loading that bones file in place of generating that level from scratch
+(the odds don’t climb with depth; it’s leaving bones behind that grows
+likelier deeper down). The overview records <em>“Final resting place
+for…”</em>. When the bones came from one of your own former characters
+you <em>may</em> get a hint on arrival (<em>“You have a sense of deja
+vu,”</em> <em>“You feel like you’ve been here before,”</em> or <em>“This
+place looks familiar…”</em>), but a quarter of the time the game says
+nothing.</p>
 <p>The bones level keeps its layout, traps, and items, with several
 adjustments:</p>
 <ul>
@@ -5069,17 +5274,30 @@ adjustments:</p>
 vampire, a <strong>wraith</strong> if killed by one, a
 <strong>mummy</strong> for a mummy kill, a <strong>green slime</strong>
 for a sliming death, or a <strong>statue</strong> if the hero was
-petrified by a cockatrice. The hero’s corpse stays where it fell.</li>
-<li>Every non-artifact item directly in the hero’s inventory has an
-<strong>80% chance of being cursed</strong>. Contents of containers are
-untouched. Pet test or altar test anything before wearing or wielding
-it.</li>
-<li>Artifacts revert to their base items, and any <em>quest</em>
-artifact is stripped entirely.</li>
+petrified by a cockatrice. With a ghost, the hero’s corpse and gear lie
+where they fell. When the hero rose as a vampire, wraith or mummy, that
+monster is <em>carrying and wearing</em> everything the hero owned
+(expect a well-armored, possibly wand-zapping opponent), and a petrified
+hero’s gear is inside the statue.</li>
+<li>Every item the hero carried, artifacts included, has an <strong>80%
+chance of being cursed</strong>. Contents of containers are untouched.
+Pet test or altar test anything before wearing or wielding it.</li>
+<li>An artifact survives as a real artifact unless your current game
+already has that one, in which case it becomes an ordinary item. A quest
+artifact always turns into its plain base item. Bones are one of the few
+places a beginner can stumble onto an artifact, cursed more often than
+not.</li>
 <li>The Amulet of Yendor and the three Invocation items, if the former
-hero carried them, are swapped with cursed mundane doubles — a “cheap
+hero carried them, are swapped with cursed mundane doubles: a “cheap
 plastic imitation” amulet, a blank spellbook, a partly-used wax candle,
 an ordinary bell.</li>
+</ul>
+<!-- audit
+2026-12-03 yba-informed review vs NetHack-5.0 source:
+- Bones artifacts stay artifacts unless already existing or quest artifacts (bones.c:72-82); rn2(5) curse applies to every carried item (bones.c:292-293). The 2026-06-02 "artifacts revert" note was wrong.
+- Undead remnant carries and wears the inventory (bones.c:461-484); statue holds it (bones.c:485-494). Arrival hint one of three messages or none 1/4 (do.c:1466-1491).
+-->
+<ul>
 <li>Unique monsters that <em>should</em> be on the level (the Wizard,
 Medusa, Vlad, your quest leader and nemesis) are removed; any statues of
 unique monsters are silently swapped for doppelgangers in their
@@ -5229,10 +5447,12 @@ next to a master mind flayer can drop your Int by up to ten. Each hit
 also has a 1-in-5 chance to trigger <strong>spell amnesia</strong>: a
 random number of your spells (up to all of them) drop to zero retention;
 re-study spellbooks to restore. Independently, each hit has another
-1-in-5 chance to drain one or two of your <strong>weapon skills</strong>
-— Basic falls back to Unskilled, Expert to Skilled, and so on. Skill
-loss has to be earned back at training posts, so do not stand and trade
-blows with a mind flayer.</p>
+1-in-5 chance to drain one or two of your <strong>weapon
+skills</strong>: Basic falls back to Unskilled, Expert to Skilled, and
+so on. You win them back only by practicing that weapon again and
+re-enhancing, so do not stand and trade blows with a mind flayer. An
+amulet of life saving won’t save you from brainlessness; it is used up
+and you die anyway.</p>
 <p><strong>Defenses:</strong> <strong>Wear any helmet.</strong> Even a
 plain orcish helm blocks seven of every eight tentacle drains. Greasing
 the helmet stacks an additional slip-off roll on top, so a greased
@@ -5259,6 +5479,15 @@ digesting.</p>
 <p>Other engulfers don’t hide. Purple worms digest; vortices and fog
 clouds engulf and batter you without digestion. Dragons do not swallow
 you.</p>
+<p>The instant death here is the <strong>purple worm</strong>. It
+digests you over a few turns (“digests you”, then “thoroughly”, then
+“utterly”), and the next message is fatal. A ring of slow digestion
+makes you immune. Without one, don’t trade blows from inside: zap
+digging, or kill it fast. <!-- audit
+2026-12-03 yba-informed review vs NetHack-5.0 source:
+- Purple worm AT_ENGL AD_DGST: countdown (Con+10-AC+rn2(20))/level+3, then total digestion; Slow_digestion immune (mhitu.c:1381-1436).
+- Brainlessness: life saving used up and you die (eat.c:703-720); skills regained by practice (weapon.c:1498-1505).
+--></p>
 <p><strong>Defenses:</strong> Searching reveals hidden monsters.
 <em>Telepathy</em> shows them through the deception. Wearing a <em>ring
 of warning</em> or a <em>helm of caution</em> tips you off before you
@@ -5296,9 +5525,16 @@ here. (Encumbrance only matters if you <em>fall</em> into water and need
 to crawl out; Stressed or worse forces emergency disrobe.) You’ll meet
 eels and krakens at Medusa’s level, in moats around the Castle, in swamp
 rooms, and on the Water Plane.</p>
-<p><strong>Defenses:</strong> An amulet (or spell) of <em>magical
-breathing</em> gives you Breathless and ends the grab-drown threat.
-Levitation keeps you above pools so you can’t walk into them, but
+<p><strong>Defenses:</strong> An amulet of <em>magical breathing</em>
+(there is no such spell) gives you Breathless and ends the grab-drown
+threat. Better still, don’t get grabbed: an <strong>oilskin
+cloak</strong>, or any cloak (or body armor, if you wear no cloak) you
+have greased, makes the eel slip right off. The grab and the drowning
+are separate hits, so if you are grabbed, the next turn is your last
+chance: kill it, teleport, or pray. <!-- audit
+2026-12-03 yba-informed review vs NetHack-5.0 source:
+- No breathing spell exists (objects.h spell list). Eel grab honors u_slip_free: greased or oilskin cloak (or greased suit with no cloak), fails 1/3 when cursed (mhitu.c:1047-1077); grab then drown on the next hit (uhitm.c:3395-3408).
+--> Levitation keeps you above pools so you can’t walk into them, but
 <strong>does not save you from an eel’s grab</strong> once it lands.
 Kill sea monsters at range whenever possible; their grab attack requires
 adjacency.</p>
@@ -5419,13 +5655,18 @@ rescues you from the fatal case, though you lose any armor it took.</p>
 - strategy aligned with NetHackWiki Drain resistance, Wraith, Excalibur: Excalibur/Stormbringer/Staff of Aesculapius for drain resistance, eat wraith corpse to regain a level (https://nethackwiki.com/wiki/Drain_resistance, https://nethackwiki.com/wiki/Wraith, https://nethackwiki.com/wiki/Excalibur)
 -->
 <p>Certain monsters reduce your experience level on a hit, taking the HP
-and power gains that came with each lost level. Wraiths, barrow wights,
-Nazgul, vampires, vampire leaders, and Vlad himself all carry
-level-drain attacks. <a href="#stormbringer">Stormbringer</a> in an
-enemy’s hand does the same. Drained levels do not come back on their
-own. You re-earn them by killing more monsters, by drinking a potion of
-restore ability (a blessed one restores all lost levels at once), or by
-eating a wraith corpse.</p>
+and power gains that came with each lost level. At experience level 1 a
+drain has no level to take, so it takes your life instead: <em>“Goodbye
+level 1.”</em> is the last thing you read. <!-- audit
+2026-12-03 yba-informed review vs NetHack-5.0 source:
+- losexp at XL 1 calls done(DIED) after "Goodbye level 1." (exper.c losexp).
+--> Wraiths, barrow wights, Nazgul, vampires, vampire leaders, and Vlad
+himself all carry level-drain attacks. <a
+href="#stormbringer">Stormbringer</a> in an enemy’s hand does the same.
+Drained levels do not come back on their own. You re-earn them by
+killing more monsters, by drinking a potion of restore ability (a
+blessed one restores all lost levels at once), or by eating a wraith
+corpse.</p>
 <p>(Don’t confuse drain-life with <em>Strength</em> drain: a vampire
 bat’s poisoned bite drains Str, not levels. Stat drain is a separate
 problem and <a href="#enchantment-drain">Enchantment Drain</a> covers
@@ -5504,12 +5745,15 @@ random intrinsic.</p>
 - the smaller permdrain on rolls 5-16 is NOT reduced by MR (mcastu.c:326-337)
 - strategy aligned with NetHackWiki Touch of death, Wand of death, Death resistance: MR blocks incoming death rays but not self-zap; nonliving/demon polyform is the self-zap fallback (https://nethackwiki.com/wiki/Touch_of_death, https://nethackwiki.com/wiki/Wand_of_death, https://nethackwiki.com/wiki/Death_resistance)
 -->
-<p>Some monsters, most notably Death (one of the Riders on the Astral
-Plane), can kill you with a single touch. The Finger of Death spell and
-the wand of death work similarly. <strong>Do not zap a wand of death or
-finger of death at Death the Rider</strong>. Death absorbs the attack
-and gains max HP. Magic missile is the recommended answer against all
-three Riders.</p>
+<p>The touch of death is a spell cast by master liches, arch-liches and
+the Wizard of Yendor, and Death the Rider delivers its own version.
+Magic resistance blocks the spell completely. Without it, the spell
+kills you only if your maximum HP is about 50 or less; a bigger
+character survives but permanently loses 25 to 49 maximum HP. The Finger
+of Death spell and the wand of death work similarly. <strong>Do not zap
+a wand of death or finger of death at Death the Rider</strong>. Death
+absorbs the attack and gains max HP. Magic missile is the recommended
+answer against all three Riders.</p>
 <p><strong>Death the Rider’s touch</strong> has a 15% chance to attempt
 the full <strong>8d6 + 50</strong> blow and drain half that damage from
 your maximum HP. Magic resistance reduces that to the smaller drain
@@ -5544,6 +5788,15 @@ kills you outright.</p>
 -->
 <p>Reading an uncursed scroll of genocide while confused can genocide
 your own role species. Check your status before reading one.</p>
+<p>Genocide can also kill you when you are perfectly clear-headed. An
+uncursed scroll that names your own role or race wipes you out along
+with them, and a blessed scroll aimed at your own race’s letter
+(<code>@</code> for humans and elves, <code>h</code> for dwarves,
+<code>G</code> for gnomes, <code>o</code> for orcs) does the same. Pick
+a target that isn’t you. <!-- audit
+2026-12-03 yba-informed review vs NetHack-5.0 source:
+- Naming your own role or race with an uncursed scroll kills you (read.c:2905-2907, 2969-2989); blessed class genocide of your race letter too (read.c:2771-2779).
+--></p>
 <hr />
 </section>
 </section>
@@ -5571,7 +5824,7 @@ your own role species. Check your status before reading one.</p>
 - sacrifice value formula: mons[corpsenm].difficulty + 1 (pray.c:1845). Bigger/tougher monsters yield higher value.
 - artifact gift chance per qualifying sacrifice: !rn2(6 + (2 * u.ugifts * nartifacts)) (pray.c:1792). First gift is 1 in 6; subsequent gifts drop by a multiplicative factor (gift count × total artifacts in world), NOT additive +2·n as previously stated.
 - prerequisites: u.ulevel > 2 (XL>=3) AND u.uluck >= 0 (pray.c:1784).
-- first-gift bias is alignment + skill compatibility, not role-name lookup (artifact.c:230 `a->alignment != A_NONE || u.ugifts > 0 || !rn2(3)`).
+- first-gift bias is alignment + skill compatibility, not role-name lookup (artifact.c:230 `a->alignment != A_NONE || u.ugifts > 0 || !rn2(3)`). [Corrected 2026-12-03: the role's own artifact is the only first-gift candidate while it exists, since mk_artifact breaks out with it (artifact.c:211-217); the alignment/skill filter applies to other roles and later gifts.]
 - pre-existing book claim "1 in (10 + 2·n)" (giving 1/10 first, 1/14 second) was incorrect; rewrote to match the source.
 -->
 <p>A happy god answers prayers, forgives transgressions, and
@@ -5600,59 +5853,95 @@ your experience level: 1/5 at XL 1–5, 1/6 at 6–13, 1/7 at 14–21, 1/8 at
 22–29, 1/9 at XL 30+)</li>
 <li>Lycanthropy</li>
 <li>Stuck in a wall, collapsing under load, cursed levitation boots,
-unusable hands (cursed glove + cursed wielded weapon), cursed
-blindfold</li>
+unusable hands (a cursed two-handed weapon welded to you, or a welded
+weapon plus a cursed shield), cursed blindfold</li>
 </ol>
-<p>After resolving the major troubles above, your god may also grant
-additional blessings: clearing minor afflictions (plain hunger,
-blindness, confusion, stunning, hallucination, ordinary punishment with
-iron ball and chain), improving your alignment, or even gifting
-intrinsics like <a href="#senses-and-perception">telepathy</a> or
-speed.</p>
+<p>Minor troubles are a different matter: a cursed item, fumbling,
+drained attributes, wounded legs, plain Hungry, blindness, stunning,
+confusion, hallucination, or an iron ball and chain. Your god fixes
+those only when feeling generous. With Luck 0 and no altar underfoot, a
+prayer for a minor trouble alone fixes nothing and still uses up your
+prayer; positive Luck, or praying on a co-aligned altar, gives it a real
+chance. A very pleased god may add a bonus on top: improved alignment,
+or an intrinsic like <a href="#senses-and-perception">telepathy</a> or
+speed. <!-- audit
+2026-12-03 yba-informed review vs NetHack-5.0 source:
+- Off an altar, action = rn1(Luck+2, 1) capped at 3; actions 1-2 fix only major (trouble > 0) troubles, minor needs action >= 3 (pray.c:1126-1157). Minor list from pray.c:91-101, 258-292. The prayer timeout still resets (pray.c:1356).
+- Unusable hands: welded two-hander, or welded weapon + cursed shield, or handless form (pray.c:239-247); gloves are not involved.
+- Alignment below STRIDENT (4): action = (record > 0 || !rnl(2)) ? 1 : 0, so at 0 the god helps about half the time (pray.c:1129-1130). Starting record 0 for Cav, Pri, Tou, Val, Wiz.
+--></p>
 <p><strong>The requirements for a safe prayer.</strong> All of the
 following must be true:</p>
 <ul>
 <li>Your <strong>alignment</strong> must be non-negative. Killing
 peacefuls, robbing shops, and other misdeeds reduce alignment. Sacrifice
-and virtuous behavior raise it.</li>
+and virtuous behavior raise it. Zero is not quite enough: Cavemen,
+Priests, Tourists, Valkyries, and Wizards start at exactly zero, and at
+zero your god helps only about half the time. A few kills of hostile
+monsters fix that. A stethoscope applied to yourself tells you:
+<em>nominally</em> means zero, <em>insufficiently</em> means negative,
+and anything else is fine.</li>
 <li>Your <strong>luck</strong> must be non-negative. Luck is affected by
 many things (see <a href="#luck-and-fortune">Luck and Fortune</a>).</li>
-<li>Your god must not be <strong>angry</strong>. God anger is separate
-from alignment and accumulates from specific offenses (breaking conduct
-with your god, desecrating altars).</li>
-<li>The <strong>prayer timeout</strong> must have expired. After a
-successful prayer, you must wait before praying again. The timeout
-averages around 450 turns but can run much longer. In a genuine
-emergency (HP critical, starving), there is some forgiveness if your
-timeout is close to expiring.</li>
-<li>You must not be <strong>polymorphed</strong> into a demon or undead
-while worshipping a non-chaotic god.</li>
+<li>Your god must not be <strong>angry</strong>. Anger is separate from
+alignment. The usual way to earn it is praying too soon; others are
+same-race sacrifice, killing quest guardians, or getting your pet killed
+by swapping places with it. Anger never fades with time. Only sacrifice
+cools it.</li>
+<li>The <strong>prayer timeout</strong> must be low enough. It starts at
+300 and drops by one each turn. Real trouble (anything on the numbered
+list) is answered once it is 200 or less, a minor trouble needs 100 or
+less, and a prayer with nothing wrong needs zero. A successful prayer
+resets it to about 350, often less, sometimes well over a thousand.</li>
+<li>You must not be <strong>polymorphed</strong> into an undead form (a
+lawful god always rejects it, a neutral one sometimes), and in demon
+form only a neutral god will even hear you.</li>
 <li>You must not be in <strong><a href="#gehennom">Gehennom</a></strong>
 (unless you worship Moloch, which no standard role does). Your god
 cannot hear you there. That is one of the things that makes Gehennom so
 dangerous.</li>
-<li>If you’re on an altar, it should be <strong>co-aligned</strong>.
-Praying on a cross-aligned altar directs your prayer to the wrong
-god.</li>
+<li>Never pray on another god’s <strong>altar</strong>. That god will
+not fix anything, and if the altar is of the opposite alignment (lawful
+against chaotic), it smites you.</li>
 </ul>
 <p><strong>The short rule:</strong> pray for a listed trouble only when
 your alignment and Luck are non-negative, your god has not expressed
 anger, and you are off another god’s altar and outside Gehennom. If you
-have never prayed, wait until after turn 300. Afterward, allow about a
-thousand turns between prayers when you can; the average recovery is
-nearer 500, but the tail is long.</p>
+have never prayed, an emergency prayer is safe from about turn 100 (turn
+300 if you’re praying with nothing wrong). After a successful prayer,
+allow about a thousand turns before counting on the next emergency one;
+most of the time you need far fewer, but the tail is long.</p>
 <p><strong>When prayer goes wrong.</strong> If a requirement is unmet,
 your god punishes instead of helping: lost alignment or luck, a longer
 timeout, cursed worn items, or hostile minions. Severe transgressions
-can trigger lightning or disintegration, both fatal.</p>
+can trigger lightning or disintegration, both fatal. Praying too soon is
+the costly mistake: it lengthens the timeout, takes 3 Luck, <em>and</em>
+angers your god, so every later prayer fails until a big enough
+sacrifice calms them. Don’t try to read the cause from the god’s words:
+<em>“Thou art arrogant”</em> comes from a too-soon prayer and from bad
+Luck alike. And every failed prayer, even one that ends in a mild
+<em>“You feel that your god is displeased,”</em> strips away all the
+protection you bought from priests. Two thousand zorkmids of AC can
+vanish in one impatient prayer. <!-- audit
+2026-12-03 yba-informed review vs NetHack-5.0 source:
+- Both failure kinds reach angrygods (p_type 0 via gods_upset, p_type 1 directly; pray.c:2316-2325, gods_upset), and angrygods begins with u.ublessed = 0, "lose divine protection" (pray.c:706-710). The mildest outcome (maxanger 1: "displeased") still runs that line.
+--> <!-- audit
+2026-12-03 yba-informed review vs NetHack-5.0 source:
+- Too soon: ublesscnt > 200 (major) / > 100 (minor) / > 0 (none) (pray.c:2151-2154); start 300 (u_init.c:1005), -1/turn (allmain.c:277-278). The old "wait until after turn 300" cost emergencies between turns 100 and 300.
+- Too-soon penalty: +rnz(250) timeout, Luck -3, gods_upset (+1 anger) (pray.c:2316-2321, 1436-1442); any anger fails later prayers (pray.c:2155); anger only falls by sacrifice (pray.c:2031-2056).
+- "Thou art arrogant" prints whenever alignment is non-negative in angrygods (pray.c:733-737), for both failure kinds. yba LESSONS.md:2636-2647: one too-soon prayer used up the next real emergency and the hero died fainting.
+- Opposite-alignment altar: alignment counts as -record, "too naughty" (pray.c:2142-2143, 2322-2325); other cross-aligned: pleased() returns after adjalign(-1) (pray.c:1085-1087).
+- Demon form: only neutral gods; undead form: lawful always, neutral 1/10 punishes (pray.c:2131-2137, 2164-2167, 2293-2305).
+--></p>
 <p><strong>Practical guidance.</strong> Pray only when you’re about to
 die and have no other option: starvation, stoning, illness, critically
 low HP. First run the checklist above (alignment non-negative, timeout
 expired, no cross-aligned altar). If any answer is no, find another
 way.</p>
 <p><strong>Prayer timeout tracking.</strong> The game does not show the
-number. Five hundred turns is an average, not a promise; use a thousand
-as the safe rule when the run gives you that much room.</p>
+number, except through the sacrifice messages below. About 450 turns is
+the average, not a promise; use a thousand as the safe rule when the run
+gives you that much room.</p>
 </section>
 <section id="turning-undead" class="level4">
 <h4>Turning Undead</h4>
@@ -5665,12 +5954,14 @@ experience level 6 but <strong>ghosts not until 14</strong>, liches 16.
 Below that, a turn only routs them, and magic-resistant undead like
 ghosts resist about half the time. Lawful and neutral heroes destroy
 what they turn; chaotic ones pacify it.</p>
-<p>Unlike prayer, turning costs nothing with your god: no timeout and no
-goodwill, so use it freely, paying only a few turns of paralysis while
-you chant. But like prayer it <strong>fails in <a
-href="#gehennom">Gehennom</a></strong>, so it’s dead weight in the
-Valley of the Dead. The turn undead spell is different: it fires in one
-direction, scares one target, and works there.</p>
+<p>Unlike prayer, turning has no timeout and costs no goodwill. It does
+leave you helpless while you chant: five turns at low level, one by XL
+25. It also wakes every undead in range, and any that resist come for
+you while you stand there. Turn from a distance, not with a ghoul
+already chewing on you, and never while confused. Like prayer it
+<strong>fails in <a href="#gehennom">Gehennom</a></strong>, so it’s dead
+weight in the Valley of the Dead. The turn undead spell is different: it
+fires in one direction, scares one target, and works there.</p>
 </section>
 <section id="sacrifice" class="level4">
 <h4>Sacrifice</h4>
@@ -5679,6 +5970,16 @@ direction, scares one target, and works there.</p>
 prayer timeout; once those are sound it can raise Luck or produce an
 artifact. Holy water and crowning come from prayer on the altar, not the
 sacrifice itself.</p>
+<p>The altar also tells you where your prayer timeout stands, the only
+place the game does. <em>“You have a hopeful feeling”</em> means it went
+down but isn’t zero yet; <em>“You have a feeling of reconciliation”</em>
+means it is zero, so even a prayer with nothing wrong is safe. An
+artifact gift resets the timeout, so don’t plan an emergency prayer
+right after one. <!-- audit
+2026-12-03 yba-informed review vs NetHack-5.0 source:
+- Sacrifice timeout messages: hopeful = reduced but > 0, reconciliation = 0 (pray.c:2065-2088); gift resets to rnz(300 + 50*nartifacts) (pray.c:1819).
+- Turning: helpless 5-(XL-1)/6 turns (pray.c:2509); wakes undead in range (pray.c:2359); resisters not scared (pray.c:2366); confusion frees frozen undead (pray.c:2360-2365).
+--></p>
 <p>The rules:</p>
 <ul>
 <li>The corpse must be fresh, killed within the last <strong>50
@@ -5744,8 +6045,17 @@ experience level</li>
 </ul>
 <p>If you walk in carrying far more gold than the baseline, the priest
 scales the ask to your purse. The useful thresholds are the two numbers
-in the prompt: pay at least the first for clairvoyance and the larger
-for protection.</p>
+in the prompt: pay at least the first for clairvoyance and at least the
+second for protection, but <strong>less than three times the
+first</strong>. Pay that much or more and the priest thanks you for your
+generosity and gives no protection at all. Carrying gold is no waste,
+though: inside that window, each multiple of the base price buys another
+point. The price scales with the highest experience level you have ever
+reached, so losing levels to drain doesn’t make protection cheaper.
+<!-- audit
+2026-12-03 yba-informed review vs NetHack-5.0 source:
+- Prompt shows suggested*quan and suggested*quan*2 with quan = gold/(3*suggested) >= 1; protection when offer in [2, 3) x suggested*quan; points = floor(offer/(2*suggested)); >= 3x gives only "selfless generosity" (priest.c:637-712). Base uses u.ulevelpeak.
+--></p>
 <p><strong>The cheapskate penalty.</strong> If you offer noticeably less
 than what’s expected while clearly able to afford more, the priest calls
 you a Cheapskate and will hold a grudge: the next time you chat with
@@ -5755,14 +6065,18 @@ other temples aren’t affected. Refusing to donate anything at all also
 costs you alignment with your god.</p>
 <p><strong>Practical guidance:</strong></p>
 <ul>
+<li><strong>Guard what you bought.</strong> Purchased protection
+disappears the moment a prayer fails, so once you’ve paid for AC, be
+strict about your prayer timeout and your Luck.</li>
 <li><strong>Donate early, donate often.</strong> Protection stacks, so
 500 zm at XL 1 buys the same AC reduction as 15000 zm at XL 30. Visiting
 the Minetown temple every time you climb back up from <a
 href="#the-gnomish-mines">the Mines</a> is a classic stacking
 ritual.</li>
-<li><strong>Count gold before chatting.</strong> The priest’s roll is
-sensitive to what’s in your inventory; drop excess gold on the floor
-outside the temple before asking, then pick it back up.</li>
+<li><strong>Count gold before chatting.</strong> The priest scales the
+ask to your purse. That’s harmless, since a bigger purse buys more
+points at the same rate, but drop gold outside first if you want a
+small, predictable price.</li>
 <li><strong>Cross-aligned priests still accept donations</strong> and
 still grant the AC and clairvoyance. You miss the alignment bonus and
 you can’t sacrifice on their altar, but the AC ramp still works.</li>
@@ -5778,20 +6092,27 @@ marks you as a cheapskate just like a token offer.</li>
 <section id="altars-and-alignment" class="level4">
 <h4>Altars and Alignment</h4>
 <p>To convert a cross-aligned altar, sacrifice ordinary fresh corpses on
-it. Each attempt either flips the altar to your god (success), costs you
-Luck (failure), or, if your alignment record is negative, converts
-<em>you</em> to the altar’s alignment instead. Better odds at higher
-experience level. Worth the risk when you need a co-aligned altar for
-sacrifice gifts, holy water, or BUC testing.</p>
-<p>Above XL 8, either result can also summon a hostile minion of the
-displaced god. Have an exit in reach before you make the offering.</p>
+it. Each attempt either flips the altar to your god (success) or costs
+you Luck (failure), with better odds at higher experience level. Two
+warnings. If the altar stands in a temple, converting it turns the
+priest hostile, and temple priests hit very hard. And if your alignment
+is negative, the altar converts <em>you</em> instead: you lose Luck,
+your prayer timeout jumps, and you now serve a god you never chose (only
+once; later attempts just cost Luck and anger). You never need to
+convert an altar to test for curses; any altar shows them.</p>
+<p>At XL 8 or higher, either result can also summon a hostile minion of
+the displaced god. Have an exit in reach before you make the offering.
+<!-- audit
+2026-12-03 yba-informed review vs NetHack-5.0 source:
+- Conversion angers a temple priest (pray.c:1676-1677, 1685-1686); self-conversion once, then Luck -5 and anger +3 (pray.c:1637-1657); minion when rnl(u.ulevel) > 6, i.e. XL 8+ (pray.c:1679,1690). BUC flash on any altar (do.c doaltarobj).
+- Same-race sacrifice: chaotic heroes are never punished (pray.c:1764-1771).
+--></p>
 <p>Keep two things off every altar:</p>
 <ul>
 <li><strong>A corpse of your own race</strong> (human, elf, gnome,
-dwarf, or orc, whichever you are). Punished on every altar —
-<em>unless</em> you are chaotic and the altar is chaotic, where it
-instead rewards you with a peaceful demon and a Luck and alignment
-boost.</li>
+dwarf, or orc, whichever you are). Lawful and neutral heroes are
+punished hard for it on any altar. Chaotic heroes are never punished; on
+a chaotic altar it summons a peaceful demon lord and raises Luck.</li>
 <li><strong>A unicorn whose alignment matches the altar.</strong> Counts
 as an insult to that god.</li>
 </ul>
@@ -5807,8 +6128,8 @@ characters).</li>
 long sword you are wielding into <a
 href="#excalibur-artifact">Excalibur</a>, so having a +7 long sword in
 hand at the moment of crowning gives you a +7 Excalibur; with no long
-sword there is no sword. Wizards and Monks receive their spellbook
-instead of the weapon.</li>
+sword there is no sword. Wizards receive a spellbook of finger of death
+and Monks one of restore ability instead of the weapon.</li>
 <li>Intrinsic <a href="#damage-resistances">fire resistance</a>, <a
 href="#damage-resistances">cold resistance</a>, <a
 href="#damage-resistances">shock resistance</a>, <a
@@ -5816,8 +6137,6 @@ href="#damage-resistances">sleep resistance</a>, <a
 href="#damage-resistances">poison resistance</a>, and see
 invisible.</li>
 <li>Permanent skill-unrestriction on your alignment’s sword slot.</li>
-<li>A class-specific bonus: Wizards get the <em>finger of death</em>
-spell; Monks get <em>restore ability</em>.</li>
 </ul>
 <p>Crowning makes every later prayer add roughly 1,000 turns on top of
 the ordinary timeout. If you’re sacrificing to fish for an artifact
@@ -5856,11 +6175,12 @@ to eat you. Under those circumstances, a loyal companion is worth more
 than a bag of gold. Fortunately, the dungeon provides.</p>
 <section id="starting-pets" class="level4">
 <h4>Starting Pets</h4>
-<p>Most roles begin with a faithful pet: a little dog or a kitten,
-depending on your role. It follows you between levels (if adjacent when
-you take stairs), fights alongside you, picks up items, and eats food it
-finds on the floor. Think of it as a self-propelled, self-feeding curse
-tester with teeth.</p>
+<p>Every role begins with a faithful pet: a little dog or a kitten
+(choose with the pettype option, or take the random one), except
+Knights, who ride in on a pony. It follows you between levels (if
+adjacent when you take stairs), fights alongside you, picks up items,
+and eats food it finds on the floor. Think of it as a self-propelled,
+self-feeding curse tester with teeth.</p>
 <p>A pet that eats well and fights often will grow. A little dog becomes
 a dog, then a large dog. A kitten becomes a housecat, then a large cat.
 A grown large dog or large cat is a genuine combat asset, capable of
@@ -5878,10 +6198,13 @@ onto …”</em>. That message is a giveaway.</p>
 <h4>Feeding and Loyalty</h4>
 <p>Pets have an invisible tameness score that decreases when you leave
 them behind on another level for too many turns, drag them by a leash,
-or hit them yourself. Hunger affects their behavior, not tameness.
-(Combat damage from other monsters doesn’t reduce tameness.) When
-tameness hits zero, the pet either goes untame-but-peaceful or turns
-fully hostile. Feeding is the antidote:</p>
+or hit them yourself. Hunger doesn’t lower tameness, but it can kill: a
+pet that goes too long without food becomes <em>“confused from
+hunger”</em>, loses two-thirds of its hit points, and starves a few
+hundred turns later. On a level with no food, drop it something. (Combat
+damage from other monsters doesn’t reduce tameness.) When tameness hits
+zero, the pet either goes untame-but-peaceful or turns fully hostile.
+Feeding is the antidote:</p>
 <ul>
 <li><strong>Dogs and cats</strong> love tripe rations and most meat</li>
 <li><strong>Horses</strong> prefer apples, carrots, and other vegetarian
@@ -5990,10 +6313,10 @@ attack threatens at range. Balrog hits harder but is speed 5, slow
 enough that anything that runs gets away. Gray dragon is an alternative
 when you specifically want the magic-resistance intrinsic and a body
 that won’t accidentally re-polymorph.</li>
-<li>If you can tame an <strong>Archon</strong> directly (via a scroll of
-taming on a hostile, magic-whistle recall of one you tamed earlier, or a
-conflict-ring accident), do it. The Archon is the ultimate pet: level
-19, speed 16, AC −6, magic resistance, sees invisible, flies,
+<li>If you can tame an <strong>Archon</strong> directly (a scroll of
+taming or charm monster, which its high magic resistance will usually
+shrug off, so expect several tries), do it. The Archon is the ultimate
+pet: level 19, speed 16, AC −6, magic resistance, sees invisible, flies,
 regenerates, and a multi- attack that includes a blinding gaze and a
 spell-cast. You cannot polymorph a pet into an Archon: you must
 encounter one and tame it.</li>
@@ -6010,9 +6333,16 @@ forgets you were friends. A <strong>magic whistle</strong> warps every
 pet on your level to a square next to you, even on no-teleport floors.
 Sokoban has no special protection against loyalty decay; do not leave a
 pet there while you clear another branch.</p>
-<p>If you see <em>“You have a sad feeling for a moment”</em>, that’s
-different: a pet of yours just died offscreen on another level, usually
-one you left behind.</p>
+<p>If you see <em>“You have a sad feeling for a moment, then it
+passes”</em>, that’s different: a pet of yours just died somewhere on
+this level where you couldn’t see it (drowned, killed by a monster, or
+starved). A pet left on another level can’t die while you’re away; it
+only grows wilder. <!-- audit
+2026-12-03 yba-informed review vs NetHack-5.0 source:
+- Sad feeling fires only for an unseen pet dying on the current level (mon.c:3101-3114, 3579); other levels don't run. Starving pet: "confused from hunger" at 500 turns past, dies at 750 (dogmove.c:350-393).
+- Every role gets a pet; Knights a pony (dog.c:91-100, role.c Knight PM_PONY).
+- Magic whistle moves only tame pets; conflict tames nothing (apply.c use_magic_whistle).
+--></p>
 <p>Pets can now gain resistances and return from the dead. A pet that
 dines on the right monsters will gain resistances: <a
 href="#damage-resistances">fire resistance</a>, cold resistance,
@@ -6687,10 +7017,17 @@ detection</td>
 </div>
 <p>Healing sits alone at $20, uniquely identifiable from the price tag.
 Water is always the “clear” potion, so if you see “clear potion” you
-know what it is without even checking the price. The $50 group is tricky
-because sickness and <a href="#senses-and-perception">see invisible</a>
-are in there together (one very good, one very bad). The $200 group is
-packed with excellent potions.</p>
+know what it is without even checking the price. The price still talks,
+though: plain water costs only 5 zorkmids, so a clear potion quoted in
+the $100 tier is holy or unholy water (dip-test it before drinking). A
+wand quoted at 5 zorkmids has been cancelled and is worthless.
+<!-- audit
+2026-12-03 yba-informed review vs NetHack-5.0 source:
+- Uncursed water and spe -1 wands are valued 0 (shk.c:4421-4426), and a 0 value is quoted as 5 (shk.c:2975-2976).
+--> The $50 group is tricky because sickness and <a
+href="#senses-and-perception">see invisible</a> are in there together
+(one very good, one very bad). The $200 group is packed with excellent
+potions.</p>
 </section>
 <section id="ring-prices" class="level5">
 <h5>Ring Prices</h5>
@@ -6939,13 +7276,19 @@ Without a pre-written message you won’t see those behaviors.</li>
 select the wand. Observe the result. The <a href="#the-wand-table">Wand
 Table</a> lists the engrave-test result for each wand; most reveal
 themselves here. A wand of lightning also blinds you for up to 50 turns,
-so do not test one while monsters are near. A few wands share results;
-see <a href="#resolving-ambiguous-engrave-results">Resolving Ambiguous
-Engrave Results</a>.</li>
+so do not test one while monsters are near. A wand of create monster
+tested this way summons a real monster (occasionally a small crowd), so
+engrave-test with your weapon ready and an escape route. A few wands
+share results; see <a
+href="#resolving-ambiguous-engrave-results">Resolving Ambiguous Engrave
+Results</a>.</li>
 </ol>
 <p><strong>A suspected wand of wishing is safe to engrave-test.</strong>
 If a $500 candidate asks <em>“For what do you wish?”</em>, the test has
-spent a charge and granted the wish. Make it count.</p>
+spent a charge and granted the wish. Make it count. One condition: your
+Luck must not be negative. With bad Luck a zap or engrave can end in
+<em>“Unfortunately, nothing happens,”</em> and the charge is gone, so
+fix your Luck before you touch a suspected wand of wishing.</p>
 <!-- audit
 2026-05-18:
 - dosinkring at do.c:498-650 — all 28 ring types give a sink message, BUT 13 only when sighted (second switch do.c:592+ gated on !Blind); 15 work even blind (first switch). Message is a hint via trycall, NOT makeknown/formal ID. Overlaps: protection & warning both "sink glows", teleportation & polymorph can both "sink vanishes", aggravate monster & meat ring near-identical fly message
@@ -6963,6 +7306,17 @@ Another ring has a 1-in-20 chance to come back and a 1-in-5 chance to be
 buried under the sink; otherwise it is gone. Use a spare ring, not your
 only candidate. See <a href="#sinks">Sinks</a> for the message
 table.</p>
+<p>Spare potions give hints too: <code>#dip</code> one into the sink to
+pour it down the drain. Most release a wisp of vapor with the same
+effect as smelling a broken bottle; oil leaves an oily film, acid
+unclogs the drain, levitation backs the sink up, polymorph changes the
+sink itself, and several just do nothing. The potion is used up, so
+treat it as a hint, not an identification, and expect the pipes to burst
+now and then. <!-- audit
+2026-12-03 yba-informed review vs NetHack-5.0 source:
+- Engraving with create monster runs zapnodir: create_critters(rn2(23) ? 1 : rn1(7,2)) (engrave.c:595-598, zap.c); the table's "bugs appear" was wrong.
+- Pouring potions down a sink: dipsink (fountain.c:716-800); pipes break 1/25 (1/15 once looted) (fountain.c:722).
+--></p>
 </section>
 <section id="use-testing-the-careful-way" class="level4">
 <h4>Use-Testing (The Careful Way)</h4>
@@ -6996,27 +7350,45 @@ poison a sword or any non-missile weapon). Dipping a unicorn horn into a
 potion of <strong>confusion</strong>, <strong>hallucination</strong>, or
 <strong>blindness</strong> turns it into water; dipping into a potion of
 <strong>sickness</strong> turns it into fruit juice.</p>
-<p><strong>Oil is the only potion you can apply.</strong>
-<code>#apply</code> an unidentified potion and, if the game offers to
-light it, it’s a potion of oil; nothing else responds.</p>
+<p><strong>Oil is the only potion you can apply.</strong> Apply an
+unknown potion: oil lights at once and names itself (apply it again to
+snuff it out), while anything else gets <em>“Sorry, I don’t know how to
+use that.”</em> Don’t try it on shop stock; lit oil goes on your
+bill.</p>
 <p>A dip also makes a quick safety check before drinking blind. Acid
 corrodes a dipped arrow and sickness coats it with poison, so <strong>if
 you dip a spare arrow and nothing happens, the potion is neither acid
 nor sickness</strong> (nor oil, polymorph, or holy water). That won’t
 clear paralysis or sleeping, which give no reaction but will still leave
-you helpless.</p>
+you helpless. Split the arrow off first with <code>#adjust</code> and a
+count, or the whole quiver takes the dip (and a polymorph potion turns
+every one of them). Use a plain iron arrow, dart, or crossbow bolt:
+elven arrows and ya don’t corrode, so acid would pass the test.</p>
 <p><strong>Testing a $200 potion.</strong> The $200 group
 (enlightenment, full healing, levitation, polymorph, speed) has good
 payouts but two traps. Uncursed levitation lasts 10–149 turns; blessed
 levitation lasts 250–299, though you can press <code>&gt;</code> to
-descend early. Polymorph may put you in a form that destroys or sheds
-body armor. Strip to a shirt and test only when nothing is hunting
-you.</p>
+descend early. Polymorph may put you in a form that bursts your body
+armor, cloak and shirt, and without polymorph control it can jolt you
+for up to 30 damage. Take off the armor and cloak, be near full health
+with well over 30 HP, and test only when nothing is hunting you.</p>
 <p><strong>Scrolls.</strong> Reading is risky. Some scrolls (destroy
 armor, amnesia, punishment) are outright harmful. Safest is to price-ID
-first, then read from safe price groups. If you must test blind: take
-off your armor before reading a scroll that might be destroy armor. Read
-from a position where teleportation won’t be disastrous.</p>
+first, then read from safe price groups. If you must test blind, strip
+off the armor you value but keep two pieces on: a cheap cloak and a hard
+metal helmet. Destroy armor usually eats the cloak first. The helmet
+matters more: an unblessed scroll of earth drops a boulder on your own
+head as well as around you, and a low-level character can die from it
+outright. A hard helmet cuts that blow to 2 points. Don’t read-test at
+low hit points, never in Sokoban (where earth also costs Luck), and from
+a position where teleportation won’t be disastrous. <!-- audit
+2026-12-03 yba-informed review vs NetHack-5.0 source:
+- Earth: non-cursed rings you with boulders, non-blessed also drops one on you (cursed: helmet protection off) (read.c:1945-1958); d20 capped at 2 by a hard helmet (read.c:2316-2325); Sokoban guilt (read.c:1941, trap.c:7073-7077). yba LESSONS.md:24591: an XL1 opening-floor earth read killed a hero. Destroy armor takes the cloak first (do_wear.c:2630-2652 some_armor). The old advice "take off your armor" removed the helmet that saves you.
+- Wishing with Luck + rn2(5) < 0: "Unfortunately, nothing happens", charge spent (zap.c zapnodir).
+- Oil apply lights at once, no prompt (apply.c:1739-1756, 4350-4351); others "Sorry, I don't know how to use that" (apply.c:4209).
+- Dip takes the whole stack (potion.c:2279, 2480); acid reacts only with copper/iron (potion.c:2638-2642, objclass.h:205-207).
+- Polymorph: system shock rn2(20) > Con without control, up to 30 damage (polyself.c:524-528); big forms break cloak and shirt too (polyself.c break_armor).
+--></p>
 <p>Confused reading produces different effects for many scrolls and is
 sometimes useful. A confused scroll of remove curse <strong>randomizes
 the BUC of your uncursed items</strong> (about a quarter end up blessed,
@@ -7045,8 +7417,11 @@ cannot take it off, and the shopkeeper still expects payment. A helm of
 opposite alignment or dunce cap can even curse itself on wear.
 <strong>Verify BUC before wearing unknown armor in a shop.</strong>
 Outside a shop, survival takes priority: at AC 6 or worse, wear found
-body armor, helms, shields, and cloaks if you cannot test them. Keep
-testing boots and gloves first; their bad magical variants can be
+body armor, shields, cloaks and plain helmets (orcish helm, dwarvish
+“hard hat”, a $10 helmet) if you cannot test them. Leave a $50 fancy
+helmet or a conical hat alone until you know what it is: half of the $50
+helmets are opposite alignment, which converts you and welds itself on.
+Keep testing boots and gloves first; their bad magical variants can be
 immediately dangerous.</p>
 <p>Each type of special armor has a <strong>randomized
 appearance</strong>, so the same “snow boots” that were safe levitation
@@ -7072,7 +7447,13 @@ water walking, jumping, elven, kicking, fumble, or levitation
 boots.</li>
 </ul>
 <p>Prices do not shuffle. They separate the safe boots and cloaks from
-the cursed ones.</p>
+the cursed ones. Enchantment shows in the price too: each point of
+positive enchantment adds $10 to a weapon or a piece of armor, so a
+quote between the listed tiers usually means a plus. $18 boots are +1
+elven or kicking boots, and a $60 helmet is a +1 fancy one. <!-- audit
+2026-12-03 yba-informed review vs NetHack-5.0 source:
+- +10 per positive spe for weapons and armor, unidentified or not (shk.c:4428-4432); fancy helmets: opposite alignment is 10 of 20 probability (objects.h:476-487).
+--></p>
 <section id="armor-prices" class="level5">
 <h5>Armor Prices</h5>
 <table>
@@ -7212,9 +7593,10 @@ scoot).</td>
 <p>Here’s how to tell them apart:</p>
 <p><strong>The kick test.</strong> Kick an unidentified gray stone on
 the floor. If it scoots away normally, it’s not a loadstone. A loadstone
-is abnormally heavy and resists being kicked. Take off gauntlets of
-power and kicking boots first, or you may overpower a real loadstone and
-fool yourself.</p>
+is abnormally heavy and resists being kicked. Take off kicking boots
+first, and remember that Samurai and Monks kick like martial artists:
+their kicks can budge even a real loadstone, so for them only a “Thump!”
+means anything. Gauntlets of power don’t matter.</p>
 <p><strong>The pick-up test.</strong> Loadstones are cursed when they
 generate, and a cursed loadstone refuses to be dropped at all. The game
 prints “For some reason, you cannot drop the stone!” and the stone stays
@@ -7228,12 +7610,17 @@ unidentified-item surcharge can make a $45 touchstone quote at $60, so
 only a $45 quote is conclusive by itself.</p>
 <p><strong>The rub test.</strong> Apply (<code>a</code>) a gray stone to
 a gem in your pack (or <code>#rub</code> it against one). A touchstone
-produces a colored-streak message. If the touchstone is
-<strong>blessed</strong> (or you’re an Archeologist or Gnome holding an
-uncursed one), the streak also identifies the gem. Other gray stones
-produce similar streak messages, so a streak alone doesn’t prove
-touchstone; an <em>identification</em> result does. A cursed touchstone
-can shatter the gem.</p>
+rubbed with a real gem shows <em>streaks</em> (<em>“You see blue streaks
+on the stone”</em>); any other gray stone gives <em>scratch marks</em>,
+and so does worthless glass on a real touchstone. So streaks prove a
+touchstone, while scratch marks mean either the wrong stone or a fake
+gem. If the touchstone is <strong>blessed</strong> (or you’re an
+Archeologist or Gnome holding an uncursed one), the streak also
+identifies the gem. <!-- audit
+2026-12-03 yba-informed review vs NetHack-5.0 source:
+- Kick range Str/2 - wt/40 = 0 for a 500-wt loadstone even at Str 25 (dokick.c:575); only martial kickers add rnd(3) (dokick.c:578-579): Samurai, Monks, kicking boots.
+- Rub test: non-touchstone always "scratch marks"; touchstone + real gem "streaks"; glass on touchstone scratch marks (apply.c use_stone).
+--> A cursed touchstone can shatter the gem.</p>
 <p><strong>Location clue.</strong> The luckstone at the bottom of <a
 href="#the-gnomish-mines">the Gnomish Mines</a> is guaranteed and always
 uncursed, so a gray stone at Mine’s End is usually it. One layout salts
@@ -7299,7 +7686,7 @@ area is safe. The test costs one charge. Gravel identifies digging; ice
 cubes identify cold. Be prepared for lightning blindness.</p>
 <p><strong>Experiment cautiously</strong> with the rest. Wear non-cursed
 rings one at a time. Throw potions at monsters. Read scrolls from safe
-price groups after removing your armor.</p>
+price groups, wearing a hard helmet and a cheap cloak.</p>
 <p><strong>Save your scrolls of identify</strong> for the items that
 resist other methods, in roughly this order: <strong>spellbooks
 first</strong> (reading an unknown high-level book can paralyze you for
@@ -7354,9 +7741,10 @@ depends on what you’re doing:</p>
 <li><strong>Base consumption</strong> costs 1 point per turn (less while
 sleeping).</li>
 <li><strong><a href="#combat-and-defense">Regeneration</a></strong>
-(from a ring or intrinsic) costs extra on odd turns.</li>
-<li><strong>Encumbrance</strong> costs extra on odd turns if you’re
-<strong>stressed</strong> or worse (burdened alone is free).</li>
+(from a ring or intrinsic) costs extra on about half of all turns.</li>
+<li><strong>Encumbrance</strong> costs extra on about half of all turns
+if you’re <strong>stressed</strong> or worse (burdened alone is
+free).</li>
 <li><strong>Rings</strong> usually cost 1 extra nutrition every 20
 turns. Regeneration, conflict, and hunger rings cost ten times that
 while active.</li>
@@ -7404,11 +7792,12 @@ while active.</li>
 </tbody>
 </table>
 <p>Eat when you get the “Hungry” message; don’t wait for “Weak.” If you
-hit Fainting and have no food, pray to your god (see <a
-href="#divine-relations">Divine Relations</a>); a willing god cures
-hunger. If you are merely Hungry and have no food, take the stairs down.
-A new floor offers corpses and provisions; searching an exhausted one
-does not.</p>
+reach Weak with no food, pray right away (see <a
+href="#divine-relations">Divine Relations</a>): a willing god fixes
+hunger from Weak on, and waiting for Fainting only adds helpless
+collapses. If you are merely Hungry and have no food, take the stairs
+down. A new floor offers corpses and provisions; searching an exhausted
+one does not.</p>
 </section>
 <section id="what-to-eat" class="level4">
 <h4>What to Eat</h4>
@@ -7782,7 +8171,16 @@ from the floor before they merge in your inventory.</p>
 hungry).</li>
 <li>Go down when Hungry with no food; pray when Weak or Fainting if it
 is safe to pray.</li>
-<li>Buy food from shops when you can afford it.</li>
+<li>Buy food from shops when you can afford it, and before you’re
+hungry: a shopkeeper charges double for food when you’re Hungry, triple
+when you’re Weak.</li>
+</ol>
+<!-- audit
+2026-12-03 yba-informed review vs NetHack-5.0 source:
+- Food price *= u.uhs when Hungry or worse and the shopkeeper is selling (shk.c:4415-4416); HUNGRY=2, WEAK=3, FAINTING=4 (hack.h:564-572).
+- Weak (1-50 nutrition) is a major prayer trouble; Fainting adds helpless collapses (eat.c:3374-3437). Rng-based 50% hunger extras (eat.c:3186-3203).
+-->
+<ol start="6" type="1">
 <li>Don’t carry more food than you need. It’s heavy.</li>
 </ol>
 <hr />
@@ -7834,7 +8232,8 @@ depth.</p>
 <tr>
 <td><strong><a href="#potion-healing">healing</a></strong></td>
 <td style="text-align: right;">11.5%</td>
-<td>Restores HP; only a blessed potion also cures blindness.</td>
+<td>Restores HP; non-cursed also cures blindness and deafness and can
+add 1 max HP.</td>
 </tr>
 <tr>
 <td><strong><a href="#potion-holy-water">water</a></strong></td>
@@ -7874,8 +8273,9 @@ that intrinsic.</td>
 <tr>
 <td><strong>see invisible</strong></td>
 <td style="text-align: right;">4%</td>
-<td>See invisible for a while; one quaff in ten makes it permanent.
-Shares $50 with booze, fruit juice, and sickness.</td>
+<td>See invisible for a while (a blessed one has a one-in-ten chance to
+make it permanent); any non-cursed one also cures blindness. Shares $50
+with booze, fruit juice, and sickness.</td>
 </tr>
 <tr>
 <td><strong>invisibility</strong></td>
@@ -7990,7 +8390,7 @@ grease. -->
 <p><span id="potion-healing"></span> <strong>Healing, extra healing,
 full healing.</strong> Extra healing is the one to stockpile: it always
 cures blindness and (non-cursed) also cures sickness in addition to
-restoring HP. Non-cursed extra and full healing raise your maximum HP if
+restoring HP. Every non-cursed healing potion raises your maximum HP if
 the heal would otherwise overflow; blessed versions give the biggest
 boost. Save every non-cursed extra or full healing potion you do not
 need immediately for Gehennom and the ascension run.</p>
@@ -8024,9 +8424,10 @@ cursed, it moves you up one dungeon level instead: you rise straight
 through the ceiling.</p>
 <p><span id="potion-polymorph"></span> <strong>Identifying a polymorph
 potion.</strong> A clean test: dip a single arrow or dart into an
-unknown potion. If the arrow turns into a different item, the potion was
-polymorph and identifies itself. You spend one arrow and one potion; you
-save the gamble of quaffing it.</p>
+unknown potion (split it off with <code>#adjust</code> first, or the
+whole stack goes in). If the arrow turns into a different item, the
+potion was polymorph and identifies itself. You spend one arrow and one
+potion; you save the gamble of quaffing it.</p>
 </section>
 <section id="alchemy" class="level4">
 <h4>Alchemy</h4>
@@ -8104,7 +8505,8 @@ combination. An alchemy smock (if you find one) reduces that to about 1
 in 30. Do your chemistry in an isolated room, away from your stash, and
 never dip a cursed potion into another. The target potion is always
 consumed. A blast also destroys the potion you are dipping, and dipping
-a cursed potion detonates every time.</p>
+a cursed potion, a potion of acid, or a lit potion of oil detonates
+every time.</p>
 </section>
 <section id="neutralizing-ailments" class="level4">
 <h4>Neutralizing Ailments</h4>
@@ -8115,10 +8517,15 @@ href="#key-tools">Key Tools</a>. It does not restore drained ability
 scores, which now require a potion of restore ability.</p>
 <p>If you have no horn, potions cover most of the same ground:</p>
 <ul>
-<li><strong>Blindness</strong> (and deafness): <strong>blessed
-healing</strong>, or any non-cursed <strong>extra</strong> or
-<strong>full healing</strong>. Eating a carrot works too, and temporary
-blindness (a cream pie, a yellow light) just wears off.</li>
+<li><strong>Blindness</strong> (and deafness): any non-cursed
+<strong>healing</strong>, <strong>extra healing</strong> or <strong>full
+healing</strong>. <!-- audit
+2026-12-03 yba-informed review vs NetHack-5.0 source:
+- peffect_healing calls healup(..., !cursed, blessed, !cursed): non-cursed healing cures blindness and deafness and adds 1 max HP; only sickness needs blessed (potion.c:1119-1125, 1428-1450). The 2026-07-30 note said this was fixed but the table still said "blessed".
+- See invisible: permanence only when blessed, !rn2(permchance) (potion.c peffect_see_invisible).
+- Dip explosion always for cursed, acid, lit oil (potion.c:2416-2421).
+--> Eating a carrot works too, and temporary blindness (a cream pie, a
+yellow light) just wears off.</li>
 <li><strong>Hallucination</strong>: <strong>extra</strong> or
 <strong>full healing</strong> clear it; plain healing does not. A potion
 of <strong>sickness</strong> snaps you out of it as well, though its
@@ -8310,8 +8717,9 @@ marker.</td>
 <tr>
 <td><strong>earth</strong></td>
 <td style="text-align: right;">1.8%</td>
-<td>Drops boulders around you, to trap monsters or wall yourself
-in.</td>
+<td>Rings you with boulders. Uncursed also drops one on <em>you</em>
+(wear a hard helmet), cursed drops only that one, blessed spares you.
+Costs Luck in Sokoban.</td>
 </tr>
 <tr>
 <td><strong><a href="#scroll-charging">charging</a></strong></td>
@@ -8382,9 +8790,10 @@ your own race or role.</strong> Dwarves are <code>h</code>, Gnomes are
 with “killed by a scroll of genocide”. And <code>@</code> is lethal for
 <em>every</em> role, not just elves and humans, since your role-self is
 an <code>@</code>. (That makes the popular “wipe mind flayers” pick a
-Dwarf trap, since mind flayers are also <code>h</code>.) Read one while
-confused and you genocide your own role’s species the same way. Check
-the symbol before answering the prompt.</p>
+Dwarf trap, since mind flayers are also <code>h</code>.) Read an
+uncursed one while confused and you genocide your own role’s species the
+same way; a cursed one read confused summons a pack of your own kind
+instead. Check the symbol before answering the prompt.</p>
 <p><span id="scroll-reverse-genocide"></span> <strong>Reverse
 genocide.</strong> A cursed scroll of genocide doesn’t remove its
 target; it spawns 4 to 6 of the named species at your feet. The named
@@ -8683,7 +9092,7 @@ Ambiguous Engrave Results</a> for the few shared results.</p>
 <td>Create monster</td>
 <td>None</td>
 <td>11–15</td>
-<td>bugs appear</td>
+<td>a monster appears</td>
 </tr>
 <tr>
 <td>200</td>
@@ -9845,7 +10254,11 @@ are open; while blind, its telepathy reaches the whole level.</p>
 while worn (and generates cursed 9 times in 10), mostly a trap but
 occasionally useful on purpose: sacrifice on a cross-aligned altar,
 claim the opposite alignment’s quest artifact, or pick a different altar
-on the Astral Plane.</p>
+on the Astral Plane. The price is steep: it curses itself as you put it
+on, wipes out any Protection you bought from priests, resets your
+alignment standing to zero, can make your own aligned artifacts blast
+you, and putting it on on the Astral Plane brings the Furies down on
+you. Treat it as a desperate trick, not a routine optimization.</p>
 </section>
 <section id="gloves" class="level5">
 <h5>Gloves</h5>
@@ -9882,9 +10295,9 @@ kickers and fighters.</p>
 <li><strong>Speed boots</strong> grant the very-fast intrinsic, so two
 of every three turns are free actions. The most-wished-for boots in the
 game.</li>
-<li><strong>Water walking boots</strong> let you walk on water, critical
-for the Castle drawbridge moat and the upper Plane of Water. Save them
-for the moment.</li>
+<li><strong>Water walking boots</strong> let you walk on pools and
+moats, handy at the Castle and Medusa’s island, though not on the Plane
+of Water’s open water. Save them for the moment.</li>
 <li><strong>Jumping boots</strong> add the <code>#jump</code> command,
 so you can leap to a nearby square in combat without casting the
 spell.</li>
@@ -10161,8 +10574,8 @@ against anything large. <strong>Axe</strong> is the standard one-handed
 wood-cutting axe, d6 small / d4 large. <strong>Battle-axe</strong> is
 the two-handed long-hafted version with a wider head (often
 double-bitted), d8+d4 small / d6+2d4 large, two-handed (so it gets the
-3/2 Strength bonus and locks out the shield). The Barbarian quest
-artifact <strong>Cleaver</strong> is a battle-axe.</p>
+3/2 Strength bonus and locks out the shield). The Barbarian’s first
+sacrifice gift, <strong>Cleaver</strong>, is a battle-axe.</p>
 </section>
 <section id="blunt-one-handed" class="level5">
 <h5>Blunt one-handed</h5>
@@ -10343,7 +10756,7 @@ usually wins.</li>
 </ul>
 <!-- audit
 2026-05-19:
-- Weapon enchant scrolls: no destruction risk at any +; above +9 just becomes probabilistic (read.c:1669-1671).
+- Weapon enchant scrolls: no destruction risk at any +; above +9 just becomes probabilistic (read.c:1669-1671). [Corrected 2026-12-03: at spe > 5 a positive enchant evaporates the weapon 2/3 of the time (wield.c:1004-1011); the prose was already right.]
 - Uncursed enchant weapon always adds +1 (read.c:1669-1671).
 - Armor enchant destruction risk begins above +3; above +5 for "special" armor (elven, cornuthaum) (read.c:1179).
 - BLS/curse status changes success rate only, not the destruction threshold (read.c:1179).
@@ -10493,9 +10906,10 @@ with positive Luck and nothing worse to fix, a successful prayer
 uncurses at most one item.</li>
 </ul>
 <p>Stuck in cursed body armor? Polymorphing into a form too small for
-the suit drops it off into your inventory (curse and all), even though
-it would normally refuse to come off. From there, dip in holy water and
-re-wear. See <a href="#polymorph-as-a-tool">Polymorph as a Tool</a>.</p>
+the suit slides off onto the floor (curse and all), even though it would
+normally refuse to come off. Pick it up, dip it in holy water, and
+re-wear it once you are back in your own shape. See <a
+href="#polymorph-as-a-tool">Polymorph as a Tool</a>.</p>
 <p>Most veterans carry holy water and a scroll of remove curse at all
 times.</p>
 <hr />
@@ -10580,9 +10994,10 @@ succeeds automatically. To guarantee a read without lenses, you need
 2.</p>
 <p>Save your holy water for your hardest unread spellbooks.</p>
 <p><strong>Wizards</strong> are the undisputed masters of magic: they
-read books and cast spells more reliably, and can reach Expert in every
-school. A well-built Wizard can eventually learn <em>every</em> spell in
-the game, which is the closest the Mazes come to letting you cheat.
+read books and cast spells more reliably, and can train every school,
+four of them (attack, divination, escape and matter) to Expert. A
+well-built Wizard can eventually learn <em>every</em> spell in the game,
+which is the closest the Mazes come to letting you cheat.
 <strong>Monks</strong> are the surprising second. They have access to
 all seven spell schools too, and their no-body-armor restriction helps
 casting because metal body armor adds a failure penalty; the
@@ -10927,9 +11342,11 @@ people. (Gods are fickle that way.)</li>
 </ul>
 <p>Negative Luck makes prayer unsafe. At −1 or −2 Luck, if your god is
 not angry, the usual result is simple displeasure and a reset prayer
-timer rather than a curse or divine bolt. Deeper negative Luck and anger
-allow harsher outcomes. Luck also changes attacks and many Luck-adjusted
-rolls; it does not make scrolls generically backfire.</p>
+timer rather than a curse or divine bolt, though even that mild
+displeasure costs you any protection you bought from priests. Deeper
+negative Luck and anger allow harsher outcomes. Luck also changes
+attacks and many Luck-adjusted rolls; it does not make scrolls
+generically backfire.</p>
 <hr />
 </section>
 </section>
@@ -12291,8 +12708,10 @@ hands:</p>
 <ul>
 <li><strong>Fountain dipping</strong> (Excalibur, for Lawful
 characters).</li>
-<li><strong>Sacrifice</strong> on an altar (your god may gift you an
-aligned artifact).</li>
+<li><strong>Sacrifice</strong> on a co-aligned altar (from XL 3 with
+non-negative Luck, about one offering in six for the first gift; several
+roles always get their own artifact first, and other gifts need a corpse
+tough enough to be worth them).</li>
 <li><strong>Quest completion</strong> (each role’s unique quest
 artifact).</li>
 <li><strong>Wishing</strong> (you can wish for most artifacts, but they
@@ -12359,7 +12778,7 @@ any member of that monster class.</p>
 </tr>
 <tr>
 <td>Mjollnir</td>
-<td>your alignment</td>
+<td>Neutral (a Valkyrie’s own)</td>
 <td>war hammer</td>
 <td>+d5</td>
 <td>+d24 shock</td>
@@ -12367,7 +12786,7 @@ any member of that monster class.</p>
 </tr>
 <tr>
 <td>Magicbane</td>
-<td>Neutral</td>
+<td>Neutral (a Wizard’s own)</td>
 <td>athame</td>
 <td>+d3</td>
 <td>+d4 magic (stun)</td>
@@ -12425,7 +12844,7 @@ distance, on top of normal katana melee</td>
 </tr>
 <tr>
 <td>Cleaver</td>
-<td>Neutral</td>
+<td>Neutral (a Barbarian’s own)</td>
 <td>battle-axe</td>
 <td>+d3</td>
 <td>+d6 physical</td>
@@ -12433,7 +12852,7 @@ distance, on top of normal katana melee</td>
 </tr>
 <tr>
 <td>Demonbane</td>
-<td>Lawful</td>
+<td>Lawful (a Priest’s own)</td>
 <td>silver mace</td>
 <td>+d5</td>
 <td>(base only); ×2 vs demons</td>
@@ -12505,6 +12924,13 @@ distance, on top of normal katana melee</td>
 </tr>
 </tbody>
 </table>
+<p>A role’s own gift artifact takes on that hero’s starting alignment,
+so a chaotic Wizard’s Magicbane is chaotic and any Valkyrie’s Mjollnir
+matches her, lawful or neutral. <!-- audit
+2026-12-03 yba-informed review vs NetHack-5.0 source:
+- hack_artifacts re-aligns an artifact to the starting alignment only when its role matches (artifact.c:92-95). Mjollnir Neutral/PM_VALKYRIE, Cleaver Neutral/PM_BARBARIAN, Magicbane Neutral/PM_WIZARD, Demonbane Lawful/PM_CLERIC (artilist.h:110-164). Cleaver is not a quest artifact (no SPFX_INTEL quest flag; the Barbarian quest artifact is the Heart of Ahriman, artilist.h:225).
+- First gift: the role's artifact is the only candidate while it exists (artifact.c:211-217); XL >= 3, Luck >= 0, 1 in (6 + 2*gifts*nartifacts) (pray.c:1784-1792); gift value capped by corpse value (pray.c:2091, artifact.c:195); Excalibur SPFX_NOGEN never gifted.
+--></p>
 <p>Not every entry is equally desirable. <strong>Grayswandir</strong>
 and <strong>Magicbane</strong> are the artifacts most players try to
 wish for first; <strong>Mjollnir</strong> is the Valkyrie’s archetypal
@@ -12534,11 +12960,12 @@ shock-resistant.</p>
 <p><strong><span id="magicbane">Magicbane</span></strong> is the
 Wizard’s go-to athame. Its stun damage, curse protection, and magic
 resistance all require it to be <strong>wielded</strong>, not just
-carried. Often the first gift from a Neutral sacrifice. One nuance for
-two-weapon Wizards: the curse protection only applies while Magicbane is
-the <em>primary</em> wielded weapon. If you stash Magicbane in the
-off-hand to swing a heavier blade, you’ve also turned off its anti-curse
-aura.</p>
+carried. It is a Wizard’s first sacrifice gift whatever the Wizard’s
+alignment; other Neutral heroes may receive it among other candidates.
+One nuance for two-weapon Wizards: the curse protection only applies
+while Magicbane is the <em>primary</em> wielded weapon. If you stash
+Magicbane in the off-hand to swing a heavier blade, you’ve also turned
+off its anti-curse aura.</p>
 <p><strong><span id="stormbringer">Stormbringer</span></strong> is
 dangerous because it attacks peaceful monsters automatically, which can
 wreck your alignment. Each hit drains a level from the target and heals
@@ -12546,9 +12973,9 @@ you for half the HP the victim loses; it does not grant you that
 experience level. Stormbringer is also <em>intelligent</em>: a Lawful or
 Neutral wielder takes 4d10 blast damage on touch, not the 4d4 that
 ordinary cross-aligned artifacts deal.</p>
-<p><strong><span id="cleaver">Cleaver</span></strong> is the Barbarian
-quest artifact. It is a two-handed battle-axe, so it cannot be paired
-with a shield. Every swing strikes the primary target and the two
+<p><strong><span id="cleaver">Cleaver</span></strong> is the Barbarian’s
+first sacrifice gift. It is a two-handed battle-axe, so it cannot be
+paired with a shield. Every swing strikes the primary target and the two
 flanking squares: useful at a corridor mouth, hazardous beside peaceful
 creatures.</p>
 <p><strong><span id="frost-and-fire-brand">Frost Brand</span></strong>
@@ -12891,8 +13318,9 @@ The chest’s square is protected by a burned-in <a
 href="#elbereth"><em>Elbereth</em></a> engraving and sealed with a
 cursed scroll of scare monster. Those wards keep food-eating monsters
 such as gelatinous cubes away from the chest. The cursed scroll is also
-a known gotcha: don’t try to read it casually. The locked chest opens by
-force, by a key, or by a wand of opening.</li>
+a known gotcha: it crumbles to dust the moment you pick it up, so leave
+it on the square if you want it to keep guarding the chest. The locked
+chest opens by force, by a key, or by a wand of opening.</li>
 <li>Four <strong>storerooms</strong> along the north and south walls,
 each guarded by a dragon (<code>D</code>-class). Don’t confuse them with
 the corner alcoves; they hold armor, weapons, gems, and food, one class
@@ -12955,8 +13383,9 @@ your <strong>quest artifact</strong>.</p>
 -->
 <p>Below <a href="#the-castle">the Castle</a> the dungeon changes its
 character. Corridors give way to mazes, ordinary monsters to demons.
-Worst of all, your god goes silent. Prayer fails in Gehennom, and from
-that point on you survive on what you packed at the Castle.</p>
+Worst of all, your god goes silent. Prayer cannot help you in Gehennom,
+and trying usually angers your god, so from that point on you survive on
+what you packed at the Castle.</p>
 </section>
 <section id="the-valley-of-the-dead" class="level4">
 <h4>The Valley of the Dead</h4>
@@ -12967,10 +13396,10 @@ the level for the rest of the game. The map is a wide irregular level
 with three graveyards scattered across it. You arrive in the lower
 right; the down stair is in the upper left, while the permanent
 <strong>shrine to Moloch</strong> stands midway along the left side. The
-shrine sits on an unaligned high altar; do not pray here. The walls are
-non-diggable everywhere, so no shortcuts, and both
-<code>noteleport</code> and <code>nommap</code> are set, which means
-magic mapping will not reveal the level and teleportation does not
+shrine is an unaligned temple with its own priest of Moloch; do not pray
+or offer here. The walls are non-diggable everywhere, so no shortcuts,
+and both <code>noteleport</code> and <code>nommap</code> are set, which
+means magic mapping will not reveal the level and teleportation does not
 work.</p>
 <p>A morbid detail worth noticing. Scattered across the level are
 <strong>dead bodies of every player role</strong> the dungeon has ever
@@ -12982,18 +13411,25 @@ special fate reserved for members of those classes.</p>
 <section id="whats-different-in-gehennom" class="level4">
 <h4>What’s Different in Gehennom</h4>
 <ul>
-<li><strong>No prayer.</strong> Your god is deaf to you in Gehennom
-(unless you are a Moloch worshipper, and you are not). No emergency
-healing, no food rescue, no curse removal via divine intervention. Pack
-accordingly; from here on you are on your own.</li>
+<li><strong>No prayer.</strong> Your god cannot help you in Gehennom,
+and praying anyway usually angers your god (unless you are a Moloch
+worshipper, and you are not). No emergency healing, no food rescue, no
+curse removal via divine intervention. Pack accordingly; from here on
+you are on your own.</li>
 <li><strong>Fire everywhere.</strong> Fire traps litter the corridors,
 and demons breathe fire as casually as you breathe air. If you do not
 have <a href="#damage-resistances">fire resistance</a> by now, turn
 around.</li>
-<li><strong>Hot ground.</strong> A potion dropped on the floor can
-shatter harmlessly; a fire trap is what threatens potions throughout
-your pack. Do not drop a valuable bottle just to rearrange
-inventory.</li>
+<li><strong>Hot ground.</strong> Most Gehennom floors are hot enough to
+boil a dropped or thrown potion: an unblessed bottle has about an even
+chance of vanishing, a blessed one about a third (oil never boils).
+Never stash potions on the floor down here; keep them in your bag.
+<!-- audit
+2026-12-03 yba-informed review vs NetHack-5.0 source:
+- Hot level: dropped potion on ROOM/CORR boils 50% (30% blessed), Luck shifts 2%/point, oil immune (do.c:318-346); Gehennom hot (mklev.c:898).
+- Gehennom prayer: "can't help you" then angrygods unless rnl(record)==0 (pray.c:2307-2313).
+- Teleport blocked on any Gehennom level with a demon lord or prince present, including a follower (teleport.c:21-35); Valley, Wizard's Tower, Sanctum stay noteleport (valley.lua:10, wizard1.lua:11, sanctum.lua:8).
+--></li>
 <li><strong>Lava.</strong> Rivers of lava split some levels. Levitation
 or flying carries you across, and so do fireproofed water-walking boots.
 The neatest trick: a blast of cold (a wand of cold, the cone-of-cold
@@ -13007,10 +13443,10 @@ fight is a major battle, several can summon reinforcements, and all of
 them are angry you are here. Their lairs and the bribery rules get their
 own section below.</li>
 <li><strong>Teleportation restrictions.</strong> Teleportation is
-blocked on a demon lord’s lair level while that lord still lives. Kill
-or banish them and the restriction lifts. In older editions, most
-Gehennom levels permanently blocked teleportation, which is no longer
-the case.</li>
+blocked on any Gehennom level where a demon lord or prince is present,
+including one who followed you down; kill or banish him and it returns.
+The Valley, the Wizard’s Tower and the Sanctum stay sealed
+regardless.</li>
 <li><strong>Mazes.</strong> Nearly every level is a maze. A wand of
 digging or a pickaxe is no longer optional. Dig straight lines to the
 stairs and don’t look back.</li>
@@ -13038,9 +13474,10 @@ damaging attack, a banishing artifact, or another escape. A
 <em>refused</em> bribe converts the prince to permanent hostility, and
 he will not offer terms again. Bribe or fight.</p>
 <p><strong>Wielding <a href="#excalibur-artifact">Excalibur</a> or
-Demonbane closes off bribery entirely.</strong> A prince who sees either
-weapon in your hand attacks at once, so sheathe it before you
-approach.</p>
+Demonbane closes off bribery entirely.</strong> A prince is created
+hostile if you are wielding either one when you first arrive on his
+level, and turns hostile if you wield one when he comes to talk, so
+switch weapons before you take the stairs down to his lair.</p>
 </section>
 <section id="vlads-tower" class="level4">
 <h4>Vlad’s Tower</h4>
@@ -13056,13 +13493,13 @@ can sit on it again and again. The bad news: you will, because the prize
 is rare. Each sit rolls one of thirteen effects. Four of them grant a
 wish (the throne <em>does</em> disintegrate after the wish, having spent
 its power). The other nine are bad: permanent level drain, an
-inventory-coating layer of grease (your weapon will slip, your shield
-will fall off), a stripped intrinsic, a forced level teleport to the
+inventory-coating layer of grease (your weapon will slip from your
+greasy hands), a stripped intrinsic, a forced level teleport to the
 vibrating-square level (sometimes useful, often not), three summoned
 demons, a confused-blessed remove curse on your gear, forced polymorph,
-50+8d6 acid damage (about 78 on average) if you do not have acid
-resistance, or a randomized stat shuffle that will probably make several
-of your scores worse.</p>
+up to 80 acid damage (about 40 on average; at most 16 with acid
+resistance), or a randomized stat shuffle that will probably make
+several of your scores worse.</p>
 <p>The arithmetic: only one sit in three picks an effect at all (the
 other two roll “you feel out of place” and do nothing), and of those
 that fire, 4/13 are the wish. The unconditional rate is about 1 in 10,
@@ -13085,9 +13522,10 @@ Mazes he is a unique demon prince (<code>&amp;</code>, level 66, a slow
 flier at speed 9), the <strong>Prince of Undead</strong>, who casts
 spells, swings a weapon, claws twice, and stings for strength drain. His
 weapon is an ordinary <strong>wand of death</strong>, not an artifact.
-His fingertip cantrip is also a death ray, so bring reflection or magic
-resistance. Orcus is a demon and ignores your own death ray; use
-physical damage or another attack type.</p>
+His spellcasting includes the touch of death, which only magic
+resistance stops; reflection handles his wand. Bring both. Orcus is a
+demon and ignores your own death ray; use physical damage or another
+attack type.</p>
 <p>His level is a ghost town. Its abandoned shops contain random loot,
 not merchandise, and no shopkeepers remain to demand payment. What
 remains is an honor guard of liches, vampires, and ghouls. Somewhere on
@@ -13402,10 +13840,18 @@ heroes least. The force stops the moment you climb out of Gehennom, and
 it never fires on the bottom four levels.</li>
 <li><strong>Consider an alignment detour.</strong> A helm of opposite
 alignment flips Lawful to Chaotic and Chaotic to Lawful; a Neutral hero
-lands Lawful or Chaotic at random. Chaotic caps every yank at one level.
-The cost is that your Astral offering then goes to the Chaotic altar,
-since the altar check uses your <em>current</em> alignment. An
-optimization choice, not a free lunch.</li>
+lands Lawful or Chaotic depending on the helm. Chaotic caps every yank
+at one level. The cost is that your Astral offering then goes to the
+Chaotic altar, since the altar check uses your <em>current</em>
+alignment, and the helm also curses itself, wipes your bought
+Protection, zeroes your alignment standing, and can turn your aligned
+artifacts against you. A desperate trick, not a free lunch. <!-- audit
+2026-12-03 yba-informed review vs NetHack-5.0 source:
+- Helm of opposite alignment: curses on wear (do_wear.c:462-486), zeroes u.ublessed (attrib.c:1326), record 0, artifact recheck, Furies on Astral (attrib.c:1344-1359).
+- Vlad's throne acid rnd(80), rnd(16) resistant (sit.c:339); grease makes hands Glib, no shield loss (sit.c:273-277).
+- Orcus: touch of death via spellcasting (mcastu.c:332,391), wand of death (makemon.c:506-507).
+- Bribing prince created peaceful unless wielding Excalibur/Demonbane on arrival (makemon.c:1397-1401), rechecked in demon_talk (minion.c:265).
+--></li>
 </ul>
 </section>
 <section id="strategy" class="level5">
@@ -13423,10 +13869,11 @@ corridors.</li>
 monsters out of your path. Death wands remove them permanently. Use both
 liberally.</li>
 <li><strong>Casters: drop the Amulet to cast.</strong> Carrying the
-Amulet adds an extra 1–2× the spell’s base cost on every cast, so you
-pay roughly 2–3× total. Drop the Amulet, cast your finger of death or
-magic mapping, pick it back up. The three-turn round trip is cheaper
-than the Pw burn.</li>
+Amulet drains an extra random amount, up to twice the spell’s cost,
+before every cast, so you pay about double on average (up to triple),
+and the drain happens even if you then lack the Pw to cast. Drop the
+Amulet, cast your finger of death or magic mapping, pick it back up. The
+three-turn round trip is cheaper than the Pw burn.</li>
 <li><strong>Kill the Wizard fast.</strong> When he shows up (and he
 will), don’t try to be clever. Finger of death, wand of death, or brute
 force. The faster he’s down, the fewer monsters he summons.</li>
@@ -13481,15 +13928,17 @@ play your way across the void.</p>
 <h5>Plane of Earth</h5>
 <p>You arrive in a small cavern in the corner of the plane. The light is
 dim, and two figures are already there to meet you: an Elvenking and a
-minotaur, both hostile. The plane is a constellation of small caverns
-scattered through diggable rock, and the portal to the Plane of Air is
-hidden in another one of them. The only way through is to dig. The other
-caverns hold earth elementals, stone giants, rock trolls, stone golems,
-pit fiends, dust vortices, and an umber hulk. Teleportation is sealed,
-so once a fight starts you cannot escape it on a wand. A wand of digging
-is essential. Magic mapping shows the caverns but not an unseen portal.
-Read gold detection while confused, or use a crystal ball to locate the
-portal before digging toward it.</p>
+minotaur. They are the plane’s digging kit: here the Elvenking always
+carries a pick-axe and the minotaur a wand of digging, so if you arrived
+without a digging tool, take theirs. The plane is a constellation of
+small caverns scattered through diggable rock, and the portal to the
+Plane of Air is hidden in another one of them. The only way through is
+to dig. The other caverns hold earth elementals, stone giants, rock
+trolls, stone golems, pit fiends, dust vortices, and an umber hulk.
+Teleportation is sealed, so once a fight starts you cannot escape it on
+a wand. A wand of digging is essential. Magic mapping shows the caverns
+but not an unseen portal. Read gold detection while confused, or use a
+crystal ball to locate the portal before digging toward it.</p>
 </section>
 <section id="plane-of-air" class="level5">
 <h5>Plane of Air</h5>
@@ -13504,10 +13953,19 @@ turn, and if you are standing in a bubble when it shifts, you shift with
 it. Walking with the drift can carry you across the plane faster than
 fighting against it, and a bubble may eventually drift you onto the
 portal square itself.</p>
-<p>Cloud lightning strikes about one turn in eight for 8d6 damage and
-has a one-in-three chance to fry exposed wands and rings. Shock
+<p>About one turn in eight a thunderstorm looses several 8d6 lightning
+bolts from random clouds in random directions; any that cross you can
+fry wands and rings. Worse, if you are standing inside a cloud when the
+storm breaks, the thunder deafens you and leaves you helpless for three
+turns, so stay out of the clouds while air elementals are about. Shock
 resistance or reflection belongs in the kit; keep spare charged items
-inside a bag.</p>
+inside a bag. <!-- audit
+2026-12-03 yba-informed review vs NetHack-5.0 source:
+- Plane of Earth: Elvenking guaranteed pick-axe, minotaur wand of digging on this level (earth.lua:53-57, makemon.c:257-259, 739-741); not forced hostile.
+- Air storms: do_storms random bolts, standing in a cloud deafens and helpless 3 turns (timeout.c:1852-1888).
+- Amulet cast drain rnd(2*energy), drained even when the cast fails (spell.c:1299-1311).
+- Water walking: Plane of Water is WATER terrain, drown() regardless (hack.c:3302, dbridge.c:38-43).
+--></p>
 <p>The plane bars its own shortcut. Self-teleportation meets only the
 message <em>“A mysterious force prevents you from teleporting!”</em> A
 wand of teleportation still moves whatever is chasing you; it just will
@@ -13557,10 +14015,17 @@ invisible</a>, and shove monsters out of their path. Each one hits twice
 per turn with a touch attack dealing 8d8 damage.</p>
 <ul>
 <li><strong>Death</strong> moves with the slow inevitability of his
-name. Every touch is 8d8 damage, and roughly three in twenty land the
-kill itself. <a href="#damage-resistances">Magic resistance</a> blocks
-the instakill but not the baseline damage; without magic resistance you
-live or die at random on every swing.</li>
+name. Each touch is a roll: one in four fizzles harmlessly, about three
+in twenty are the touch of death (<a href="#damage-resistances">magic
+resistance</a> blocks it, turning it into the ordinary drain), and the
+rest deal 8d8 that also lowers your maximum HP for good. Without magic
+resistance you live or die at random on every swing. Prayer works again
+on the Astral Plane, so if your timeout has run down, a prayer is the
+surest cure for Pestilence’s sickness. <!-- audit
+2026-12-03 yba-informed review vs NetHack-5.0 source:
+- Death's touch: rn2(20) 17-19 touch of death (MR falls through to drain), 5-16 permdmg drain, 0-4 nothing (uhitm.c:3874-3898).
+- Prayer is blocked only in Gehennom (pray.c:2265, 2307); Astral is not Gehennom.
+--></li>
 <li><strong>Pestilence</strong> starts an illness timer of 20 plus your
 Constitution turns. Each later touch cuts the remaining time to one
 third. Sick resistance prevents it; otherwise apply a unicorn horn at
@@ -13762,7 +14227,7 @@ decisions after it.</p>
 <section id="status-display" class="level4">
 <h4>Status display</h4>
 <p><strong><code>hilite_status</code></strong> colorizes the bottom
-status line—HP, hunger, AC, and other fields can each carry threshold
+status line: HP, hunger, AC, and other fields can each carry threshold
 rules. Defining a rule turns highlighting on. Put each complete rule on
 its own line:</p>
 <pre><code>OPTIONS=statushilites
@@ -13792,9 +14257,12 @@ pile; <code>pile_limit:0</code> always lists every object.</p>
 <h4>Safety</h4>
 <p><strong><code>paranoid_confirmation:+attack quit</code></strong> adds
 full-word confirmation for attacking peacefuls and quitting without
-clearing the safety defaults. <code>pray</code> is already included by
-default; <code>Remove</code> means choosing which worn item to remove,
-not confirming removal.</p>
+clearing the safety defaults. <code>pray</code>, <code>swim</code> (you
+need the <code>m</code> prefix to walk into water or lava) and
+<code>trap</code> (you must confirm stepping onto a known trap) are
+already on by default, and <code>+</code> adds to them rather than
+replacing them; <code>Remove</code> means choosing which worn item to
+remove, not confirming removal.</p>
 </section>
 <section id="pickup" class="level4">
 <h4>Pickup</h4>
@@ -13810,7 +14278,7 @@ even when the type filter would grab them;
 <code>autopickup_exception:"&lt;holy water"</code> always grabs holy
 water.</p>
 <p><strong><code>pickup_burden:unencumbered</code></strong> asks before
-any pickup—manual or automatic—that would push you past Unencumbered.
+any pickup, manual or automatic, that would push you past Unencumbered.
 The default <code>S</code> waits until a pickup would exceed Stressed;
 setting <code>U</code> keeps you nimble.</p>
 </section>
@@ -14708,9 +15176,14 @@ fine, so vegans can still light the Candelabrum with wax or tallow
 candles, wear leather armor, and apply bone horns. Vegan also excludes
 puddings.</p>
 <p><strong>Foodless.</strong> Don’t eat anything at all. Your practical
-answers are prayer (which cures hunger from Hungry status onward, not
-just Weak/Fainting) and a ring of slow digestion (which stops ordinary
-hunger). Stone to flesh can make meatballs, but eating one breaks the
+answers are prayer and a ring of slow digestion (which stops ordinary
+hunger). Pray at Weak, not at Hungry: the gods treat mere hunger as a
+minor complaint and answer it only when your prayer timeout is very low,
+while Weak counts as real trouble and is fixed whenever a prayer would
+be safe at all. <!-- audit
+2026-12-03 yba-informed review vs NetHack-5.0 source:
+- Weak is major (pray.c:216-217), Hungry minor (pray.c:275-276); minor is too soon above 100 (pray.c:2150-2154). The old text invited praying at Hungry.
+--> Stone to flesh can make meatballs, but eating one breaks the
 conduct. Most foodless runs rely on finding a ring of slow digestion
 early or praying through hunger until one appears. Wishing for the ring
 is the usual plan if a wand of wishing or magic lamp turns up. Chewing
@@ -14780,10 +15253,10 @@ does. A pacifist run uses pets for fighting, conflict for crowds, and <a
 href="#elbereth">Elbereth</a> to keep monsters at bay.</p>
 <p>Pacifist ascensions are possible but require deep knowledge of the
 dungeon’s rules. The canonical late-game plan is a <strong>figurine of
-an Archon</strong> (wished, broken, then re-tamed if it turns hostile)
-as your champion fighter, the spell of <em>charm monster</em> for crowd
-pacification, and a ring of conflict for fights you can’t talk your way
-out of.</p>
+an Archon</strong> (wished for blessed, applied, and re-tamed if it
+comes out hostile) as your champion fighter, the spell of <em>charm
+monster</em> for crowd pacification, and a ring of conflict for fights
+you can’t talk your way out of.</p>
 </section>
 <section id="illiterate" class="level4">
 <h4>Illiterate</h4>
@@ -15095,8 +15568,9 @@ routes:</p>
 paying cash, the shopkeeper may offer credit worth nine-tenths of the
 normal sale offer. The prompt reads: “Shopkeeper cannot pay you at
 present. Will you accept <em>N</em> zorkmids in credit for that?” A
-shopkeeper with gold simply pays cash; a shortage does not turn the
-unpaid balance into credit.</li>
+shopkeeper with some gold but not enough pays only what’s in the till
+(“offers <em>only</em> N gold pieces”), and the rest is simply lost if
+you accept. Say no and sell that item elsewhere.</li>
 <li><strong>You drop gold on a shop floor square.</strong> Any gold you
 drop or throw inside the shop is added to your credit balance (after
 paying off any existing debt first). That turns portable gold into a
@@ -15131,11 +15605,17 @@ expect to spend there.</p>
 drop a bag containing gold in the shop, then have your pet carry the bag
 outside. The shop keeps the credit while you recover the same
 coins.)</p>
-<p><strong>Debit</strong> is the inverse: it accrues when you
-<em>use</em> an unpaid item inside the shop (read a scroll, quaff a
-potion, zap a wand) and you haven’t completed the purchase. You’re
-charged a fraction of the item’s price as a usage fee; future gold drops
-or sales pay it down before any new credit accumulates.</p>
+<p><strong>Debit</strong> is what you owe beyond the bill itself: usage
+fees for zapping an unpaid wand, applying an unpaid tool, or studying an
+unpaid spellbook (a fraction of the price each time), plus the value of
+shop goods you break or burn. An unpaid scroll you read or potion you
+quaff stays on your bill at full price, marked as used up. Future gold
+drops or sales pay debit down before any new credit builds. <!-- audit
+2026-12-03 yba-informed review vs NetHack-5.0 source:
+- Used-up unpaid items stay billed at full price (shk.c:1245-1247 obfree, bp->useup); usage fees only for wand/tool charges, bag of tricks/horn of plenty, oil, spellbooks (shk.c:5770-5814 check_unpaid_usage); destroyed goods to debit (shk.c:3910 stolen_value).
+- Short till: offer capped at shopkeeper gold, "offers only" (shk.c:4168-4172, 4216).
+- Appeasing: p with 1000 zm; always works unless you are the recorded customer, then 2/3 (shk.c:1983-2002).
+--></p>
 <p><strong>Loan</strong> is the game’s name for gold belonging to the
 shopkeeper that you picked up from the shop floor. Dropping gold in the
 shop repays the loan before it adds to your credit.</p>
@@ -15190,7 +15670,8 @@ invisible.</p>
 <tr>
 <td>Attack the shopkeeper</td>
 <td>Turns hostile</td>
-<td><code>#chat</code> and pay the 1,000 zm buy-off</td>
+<td>Pay (<code>p</code>) with 1,000 zm in hand; it usually soothes
+them</td>
 </tr>
 <tr>
 <td>Arrive invisible or holding a pick-axe</td>
@@ -15200,6 +15681,17 @@ invisible.</p>
 </tbody>
 </table>
 </div>
+<p>Most shopkeeper deaths start by accident. The game asks <em>“Really
+attack?”</em> before you hit a peaceful, but it skips that safeguard
+when you’re confused, stunned, or hallucinating, or can’t see the
+shopkeeper (you’re blind, or they’re invisible to you), so one stumble
+starts the fight. Wait out those states before walking around in a shop.
+Wand zaps and thrown weapons that miss keep going, so never fire at
+anything with the shopkeeper behind it. <!-- audit
+2026-12-03 yba-informed review vs NetHack-5.0 source:
+- The peaceful-attack confirmation needs !Confusion && !Hallucination && !Stunned and canspotmon (uhitm.c:308-320).
+- yba: a blind hero bumped an unseen peaceful shopkeeper and was killed (yendorbound/LESSONS.md:14844-14852); a force bolt passed its target and angered the shopkeeper behind it (LESSONS.md:10752-10760); shop-door kicks caused 2 of 11 new deaths in one census (LESSONS.md:12125-12132).
+--></p>
 <p>Artifact items are priced at four times their base value: from 800 zm
 for Giantslayer to 32,000 zm for Stormbringer or Grayswandir. An
 unidentified long sword with a five-figure quote deserves a second
@@ -15213,7 +15705,7 @@ non-chaotic characters also lose 2 Luck and telepathy.
 means killing them no longer counts as murder, which is the preferred
 approach for Lawful and Neutral characters. Strong late-game players
 sometimes clear shops, but it is not a casual mid-game move.</p>
-<p>Three habits prevent most shop mistakes:</p>
+<p>Four habits prevent most shop mistakes:</p>
 <ul>
 <li><strong>Check the bill directly.</strong> Use <code>I</code>, then
 <code>u</code>, to list unpaid inventory. Nothing sells on the door
@@ -15221,10 +15713,10 @@ square, so the old trick of dropping everything there tells you less
 than the inventory command.</li>
 <li><strong>Sell, then deposit.</strong> A normal sale pays gold. Drop
 that gold on the shop floor if you want to turn it into credit.</li>
-<li><strong>Bones-shop gotcha.</strong> When you find a shop in
-someone’s bones file, all the items inside still belong to the dead
-adventurer’s ghost shopkeeper; pick up anything and you owe the new
-shopkeeper full price. The shop floor is not free loot.</li>
+<li><strong>Bones-shop gotcha.</strong> If a bones level has a shop, its
+shopkeeper is still there and owns the stock, including everything the
+dead adventurer was carrying when they died inside. Pick anything up and
+it goes on your bill. The shop floor is not free loot.</li>
 <li><strong>“Closed for inventory” engraving on a door.</strong> That
 marks a shop whose door spawned <strong>locked</strong>, not an
 abandoned one. The shopkeeper is still inside, and the stock is still
@@ -15255,8 +15747,10 @@ glass sells for almost nothing.</p>
 Every gem weighs 1, and gems of the same identified type stack into a
 single inventory slot regardless of count, so the only cost of hoarding
 a heap of identified rubies is one slot’s worth of clutter.</p>
-<p>Every real gem, with its base value. An ordinary sale offer starts at
-about half that figure, before Charisma and other modifiers.</p>
+<p>Every real gem, with its base value. An ordinary sale offer is half
+that figure (a third if you wear a dunce cap, are a low-level Tourist,
+or show off a bare shirt). Charisma changes what you pay, never what
+you’re paid.</p>
 <div class="web-only">
 <p>Use the Cha/Sell/Tourist/Angry toolbar to see how the modifiers shift
 things.</p>
@@ -15467,7 +15961,10 @@ go.</p>
 <li><strong>Every real gem is equally good for unicorn luck.</strong> A
 200 zm agate thrown to a co-aligned unicorn gives the same +5 Luck as a
 3250 zm jacinth. Don’t sell off your “junk” gems before you’ve found an
-alignment-matching unicorn to feed them to.</li>
+alignment-matching unicorn to feed them to. What matters is that
+<em>you</em> know it’s real: the same gem thrown unidentified earns only
++1 Luck (+2 if you’ve merely named the type). Touchstone first, then
+throw.</li>
 <li><strong>The price column matters when selling and in your final
 score.</strong></li>
 <li><strong>If you must drop some gems</strong> (you’re in a Mine’s End
@@ -15476,13 +15973,14 @@ slot-crunch, or you’re consolidating before a stash), drop
 every identified type, because the touchstone work is already done.</li>
 <li><strong>Top tier</strong> (≥ 2500: dilithium, diamond, ruby,
 jacinth, sapphire, black opal, emerald) are worth selling individually.
-At ordinary rates their offers begin at half base value—a diamond brings
-2,000 zm—and a shop that does not deal in gems will not buy them at
-all.</li>
+At ordinary rates their offers begin at half base value (a diamond
+brings 2,000 zm), and a shop that does not deal in gems will not buy
+them at all.</li>
 <li><strong>Worthless glass never costs luck.</strong> Glass thrown at a
-unicorn is either rejected (“not interested in your junk”) or accepted
-accepted. The Luck risk only fires on <em>real</em> gems thrown to a
-<strong>wrong-alignment</strong> unicorn (random −3 to +3). Watch the
+unicorn is either rejected (“not interested in your junk”) once you’ve
+identified or named it as glass, or graciously accepted while it’s still
+unknown to you. The Luck risk only fires on <em>real</em> gems thrown to
+a <strong>wrong-alignment</strong> unicorn (random −3 to +3). Watch the
 wording: a unicorn accepts a real gem that raised your Luck
 <em>gratefully</em>, worthless glass that did nothing
 <em>graciously</em>.</li>
@@ -16046,8 +16544,8 @@ bimanual weapon.</p>
 <td>—</td>
 <td>iron</td>
 <td>Two-handed (gets the 5.0 3/2 Str damage bonus). +1d4 small, +2d4
-large. The Barbarian quest artifact <strong>Cleaver</strong> is a
-battle-axe.</td>
+large. The Barbarian’s first sacrifice gift, <strong>Cleaver</strong>,
+is a battle-axe.</td>
 </tr>
 </tbody>
 </table>
@@ -16441,10 +16939,11 @@ modest base dice.</p>
 the weapon (not wield-and-attack): you can hit at distance 2
 orthogonally at Basic skill, with extra positions opening up at Skilled.
 You can still hit an adjacent monster the normal way with a polearm in
-hand, but the attack is treated as bashing — damage clamps to 1d2 base
+hand, but the attack is treated as bashing: damage clamps to 1d2 base
 before bonuses and the weapon-skill bonus doesn’t apply (Strength still
-does). Reach is what makes polearms worth carrying. Notes below describe
-each entry’s extra damage.</p>
+does). (Mounted, a polearm hits adjacent foes normally.) Reach is what
+makes polearms worth carrying. Notes below describe each entry’s extra
+damage.</p>
 <div class="dense-table">
 <table style="width:100%;">
 <colgroup>
@@ -17239,8 +17738,8 @@ sink. Low Dex or Fumbling means you catch it in the face.</td>
 -->
 <p><strong>AC</strong> is the armor-class bonus the piece provides
 (higher number = more protection; the number is subtracted from your
-displayed AC). <strong>MC</strong> is the magic-cancellation level (1-3)
-— higher MC reduces the chance of magic attacks landing.
+displayed AC). <strong>MC</strong> is the magic-cancellation level
+(1-3); higher MC reduces the chance of magic attacks landing.
 <strong>Wt</strong> is weight; <strong>Cost</strong> is shop base price.
 The <strong>Notes</strong> column folds in the intrinsic property
 granted while the piece is worn, and tactical caveats. Armor is grouped
@@ -25589,11 +26088,17 @@ permanent speed.</strong> Potions of speed do.</li>
 <li><strong>Diluted alchemy products convert only two potions per
 dip.</strong> A fresh stack may still convert as a batch. The ordinary
 blast chance is 10%; an alchemy smock lowers it to about 1 in 30.</li>
-<li><strong>Gehennom’s hot ground usually shatters a potion you
-drop.</strong> It also blocks within-level teleportation while a demon
-lord or prince is alive on the level.</li>
-<li><strong>Monsters loot unlocked containers and can animate suitable
-corpse piles.</strong> Lock a stash before leaving it.</li>
+<li><strong>Gehennom’s hot ground boils about half the potions you
+drop.</strong> Blessed ones and good Luck improve the odds, and oil
+never breaks. A demon lord or prince on a Gehennom level also blocks
+teleportation there.</li>
+<li><strong>A scroll of scare monster no longer stops <code>@</code>
+humans or unique monsters.</strong> Soldiers, player-monsters, Medusa,
+demon princes and the like walk right onto it. It still turns back
+ordinary beasts and demons.</li>
+<li><strong>Intelligent monsters rummage through unlocked containers,
+and one carrying a wand of undead turning may zap it to raise corpses
+lying on the floor.</strong> Lock a stash before leaving it.</li>
 <li><strong>Cursed wands can explode during an engrave-test.</strong>
 Identify BUC before testing a valuable-looking wand when you can.</li>
 <li><strong>Weak sacrifices no longer grind Luck.</strong> If your Luck
@@ -25625,6 +26130,10 @@ adds one free polearm-style reach attack each turn. Sunsword spends 25
 Pw to blind a target. Trollsbane regenerates while wielded. Demonbane is
 now the Priest’s guaranteed first gift and takes the form of a silver
 mace.</li>
+<li><strong>The Castle’s wand of wishing now holds a single
+charge.</strong> Plan your wishes around one zap, one recharge, and a
+wrest. The Orcus Town lamp or marker below is the game’s partial
+compensation.</li>
 <li><strong>There are new wish sources.</strong> Vlad’s throne
 eventually grants one, the Amulet grants one when first picked up, and
 Orcus Town guarantees either a magic lamp or a magic marker.</li>
@@ -25638,10 +26147,14 @@ has a use.</li>
 about two times in three, holding early healing, enchantment, and other
 supplies.</li>
 <li><strong>Pets can gain corpse resistances.</strong> A dead pet can
-also be revived by praying at a co-aligned altar while standing on its
-corpse.</li>
-<li><strong>Sink-dipping a potion identifies it by message.</strong> The
-potion is consumed, but no identify scroll is needed.</li>
+also be revived: put its corpse (or its statue) on a co-aligned altar,
+stand there, and pray. It works only on a prayer that would have been
+safe anyway, so check your timeout first.</li>
+<li><strong>Pouring a potion down a sink (<code>#dip</code> it into one)
+gives a clue.</strong> Most release a whiff of vapor with the same
+effect as smelling a broken bottle, a few react in their own way, and
+several do nothing. The potion is used up, so treat it as a hint, not an
+identification.</li>
 <li><strong>Chain lightning</strong> is a new level-2 attack spell that
 jumps through nearby monsters. New <strong>themed rooms</strong>
 populate ordinary levels, and four new species appear: displacer beast,
@@ -25659,10 +26172,24 @@ They still drain Intelligence and can erase memorized spells and
 weapon-skill experience.</li>
 <li>A bag-of-holding explosion scatters its contents instead of deleting
 everything; about one item in thirteen is still lost.</li>
-<li>Priest donation prices are randomized. For protection, offer at
-least twice but less than three times the amount named. More earns only
-thanks, while conspicuous underpayment can raise that priest’s future
-prices.</li>
+<li>Priest donation prices are randomized, and the priest now names two
+figures. Give the larger one (anything from it up to half again more)
+for protection; the smaller buys only clairvoyance, and three times the
+smaller earns only thanks. The figures grow with the gold you carry, and
+so does the reward: a rich donor can buy several points of protection at
+once. Conspicuous underpayment raises that priest’s future prices.
+<!-- audit
+2026-12-03 yba-informed review vs NetHack-5.0 source:
+- Scare monster ignored by S_HUMAN and uniques, shopkeepers/priests at home (monmove.c:255-268; fixes5-0-0.txt:101).
+- Wand of wishing 1 charge (mkobj.c:1116-1117); Orcus Town compensation (orcus.lua:105-111).
+- Hot-ground boil 50%/30% blessed, Luck 2%/pt, oil immune (do.c:318-346).
+- Monsters skip locked containers (muse.c:2238,2273); revive corpses with undead turning (fixes5-0-0.txt:366).
+- Pet revival only on p_type 3 (pray.c:2333-2337); statues too (pray.c:2182,2192-2193).
+- dipsink: most potions vapors, a few unique reactions, several nothing (fountain.c:740-800).
+- Donations: protection in [2,3) x the first figure; points per 2*base (priest.c:645-699).
+- Sale divisor 2, 3 with dunce cap/low Tourist/visible shirt; no Charisma (shk.c:3230-3275 set_cost). Unicorn gem: +5 identified, +2 named, +1 unknown (dothrow.c:2384-2427).
+- Paranoid defaults pray|swim|trap (options.c:7198).
+--></li>
 <li>Special levels can be mirrored, so a memorized map may appear
 flipped. New conducts track pauper, petless, permadeaf, Sokoban,
 bonesless, and unrerolled games.</li>

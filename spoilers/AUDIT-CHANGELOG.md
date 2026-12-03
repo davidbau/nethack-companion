@@ -15,6 +15,34 @@ Each batch is committed individually.
 - Retroactive HTML audit citations added: 11 chapter/section audit blocks updated with 2026-05-31 entries
 - Status: substantial first pass complete; the giant Bestiary group remains deferred for a future pass
 
+## 2026-12-03 — yba-informed review
+
+A whole-book review against the 5.0 C source and the yba bot's death records
+(details and citations in `companion-audit.md` and the inline audit blocks).
+The changes that matter most to a reader:
+
+1. **Prayer from turn 100, not 300.** Emergency prayers work once the timeout
+   reaches 200, about turn 100. The old rule cost beginners a working prayer.
+2. **Minor troubles and alignment zero.** A prayer for a minor problem alone
+   usually fixes nothing off an altar, and at alignment 0 (where five roles
+   start) your god helps only about half the time.
+3. **A failed prayer wipes bought protection.** Any prayer failure resets
+   priest-bought AC to zero.
+4. **Elbereth's limits.** Dust Elbereth comes out misspelled about one time in
+   four (check with `:`); it stops only melee, so archers keep shooting; you
+   can't engrave on a fountain.
+5. **Scroll of earth hits the reader.** Keep a hard helmet on when read-testing;
+   the old advice to strip armor removed the one piece that helps.
+6. **The Mines kill at Mines:1**, and gnomes are always hostile to humans;
+   the top Sokoban floor has a zoo and two boulder mimics.
+7. **Priest donations** buy protection only between two and three times the
+   first figure; three times or more buys nothing.
+8. **Bones artifacts stay artifacts**, cursed four times in five.
+9. **Artifact gifts**: role artifacts are first gifts and take the hero's
+   alignment; Cleaver is a gift, not the Barbarian quest artifact.
+10. **Shops**: food costs double when you're Hungry; confusion or blindness
+    skips the "Really attack?" safeguard.
+
 ## Summary of major factual corrections
 
 1. **Plane of Earth (companion.md:8183)** — was "encased in solid rock and boulders, surrounded by earth elementals." Actually arrives in a small cavern at (69,16) with a scripted Elvenking + minotaur (dat/earth.lua:52-56); earth elementals cluster in other caverns; the plane is a network of caverns separated by diggable rock.
