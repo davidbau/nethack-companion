@@ -119,9 +119,9 @@ Each step points to the section that explains it.
 2. Look for the up stair, a door you can close, or another one-turn
    escape. If there is no obvious exit, check your inventory for one:
    a scroll of teleportation to read, or a wand of digging to zap down
-   (`z`, then `>`) and fall through the hole to the level below. Some
-   levels block one or both. For more ways out, see [When the fight
-   goes badly](#when-the-fight-goes-badly).
+   (`z`, then `>`) and fall through the hole to the level below. For
+   more ways out, see [When the fight goes
+   badly](#when-the-fight-goes-badly).
 3. If you cannot walk away, engrave `Elbereth` in the dust (`E`, then
    `-` to write with your fingers) before the
    monster reaches you. Use a permanent engraving when you have time.
