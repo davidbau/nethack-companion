@@ -111,8 +111,9 @@ with [What Changed Since Last Time](#what-changed-since-last-time).
 
 When a turn has gone bad, stop typing and read the messages again.
 This list is for the middle of a game; if a term in it is new to you,
-[Your First Descent](#your-first-descent) and [Part Three](#part-three-survival)
-explain it.
+[Your First Descent](#your-first-descent), [Saving Yourself from
+Imminent Death](#delayed-deaths), and [Engravings and
+Elbereth](#engravings) explain it.
 
 1. Check HP, hunger, encumbrance, and every status word.
 2. Look for the up stair, a door you can close, or another one-turn
